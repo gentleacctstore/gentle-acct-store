@@ -51,14 +51,15 @@ export async function fiveSimHandler(context, pathBuilder) {
   if (request.method !== "GET") return json({ ok: false, error: "This endpoint is read-only." }, 405);
   try {
     await verifyAdmin(request);
-    if (!env.5SIM_API_TOKEN) {
+    const apiToken = env["5SIM_API_TOKEN"];
+    if (!apiToken) {
       return json({ ok: false, error: "Cloudflare secret 5SIM_API_TOKEN is missing." }, 503);
     }
     const path = safePath(pathBuilder(new URL(request.url)));
     const upstream = await fetch(FIVE_SIM_BASE + path, {
       method: "GET",
       headers: {
-        "Authorization": "Bearer " + env.5SIM_API_TOKEN,
+        "Authorization": "Bearer " + apiToken,
         "Accept": "application/json",
         "User-Agent": "GentleLogs-5SIM-Admin/1.0"
       }
