@@ -1062,7 +1062,7 @@ Your store products are not deleted. These settings only change how products are
 
 <section class="hidden" id="fiveSimSection">
  <div class="panel">
-  <div class="panel-head"><div><div class="panel-title">5SIM Management</div><div class="panel-desc">Dedicated workspace for legitimate business number rentals.</div></div><button class="btn btn-primary" id="fiveSimCheckConnection" type="button">Check connection</button></div>
+  <div class="panel-head"><div><div class="panel-title">5SIM Management</div><div class="panel-desc">Dedicated supplier workspace, separate from XtraLogs.</div></div><button class="btn btn-primary" id="fiveSimCheckConnection" type="button">Check connection</button></div>
   <div class="panel-body">
    <div class="hidden" id="fiveSimMessage" role="status" aria-live="polite"></div>
    <div class="supplier-summary">
@@ -1070,10 +1070,14 @@ Your store products are not deleted. These settings only change how products are
     <div class="supplier-stat"><small>Account rating</small><strong id="fiveSimRating">—</strong></div>
     <div class="supplier-stat"><small>API status</small><strong id="fiveSimStatus">Not checked</strong></div>
    </div>
-   <p class="supplier-note">This page is separate from XtraLogs. Supplier requests run through the secure Cloudflare API; the 5SIM token is never sent to this browser.</p>
+   <p class="supplier-note">All supplier requests are made server-side through Cloudflare. The 5SIM token is never exposed to the browser. This admin workspace is read-only: it does not retrieve third-party verification codes or initiate number purchases.</p>
   </div>
  </div>
- <div class="panel"><div class="panel-head"><div><div class="panel-title">Business rental workspace</div><div class="panel-desc">For numbers used to receive communications intended for your own business.</div></div></div><div class="panel-body"><p class="supplier-note">The current integration check verifies the supplier account connection first. Temporary OTP activation and third-party account verification are not supported here.</p><div class="empty-state" id="fiveSimWorkspaceNotice">Check the 5SIM connection above. Catalogue and rental controls will be enabled only after their matching API routes are verified.</div></div></div>
+ <div class="panel"><div class="panel-head"><div><div class="panel-title">Country catalogue</div><div class="panel-desc">Load available countries and inspect business-number product availability.</div></div><button class="btn" id="fiveSimLoadCountries" type="button">Load countries</button></div><div class="panel-body"><div class="form-grid"><div class="field"><label for="fiveSimCountry">Country code</label><input id="fiveSimCountry" placeholder="e.g. usa" maxlength="40" autocomplete="off"></div><div class="field"><label for="fiveSimOperator">Operator</label><input id="fiveSimOperator" placeholder="any" value="any" maxlength="40" autocomplete="off"></div></div><div class="toolbar"><button class="btn btn-primary" id="fiveSimLoadProducts" type="button">Load catalogue</button></div><pre id="fiveSimCountriesOutput" class="supplier-note" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto">Country list has not been loaded.</pre><pre id="fiveSimProductsOutput" class="supplier-note" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto">Choose a country and load the catalogue.</pre></div></div>
+ <div class="panel"><div class="panel-head"><div><div class="panel-title">Supplier pricing limits</div><div class="panel-desc">Read the current 5SIM maximum-price settings.</div></div><button class="btn" id="fiveSimLoadPrices" type="button">Load pricing</button></div><div class="panel-body"><pre id="fiveSimPricesOutput" class="supplier-note" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto">Pricing has not been loaded.</pre></div></div>
+ <div class="panel"><div class="panel-head"><div><div class="panel-title">Hosting order history</div><div class="panel-desc">Read-only history for hosting orders only.</div></div><button class="btn" id="fiveSimLoadOrders" type="button">Load orders</button></div><div class="panel-body"><pre id="fiveSimOrdersOutput" class="supplier-note" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto">Orders have not been loaded.</pre></div></div>
+ <div class="panel"><div class="panel-head"><div><div class="panel-title">Supplier payments</div><div class="panel-desc">Payment history from your 5SIM supplier account.</div></div><button class="btn" id="fiveSimLoadPayments" type="button">Load payments</button></div><div class="panel-body"><pre id="fiveSimPaymentsOutput" class="supplier-note" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto">Payments have not been loaded.</pre></div></div>
+ <div class="panel"><div class="panel-head"><div><div class="panel-title">5SIM service notices</div><div class="panel-desc">Supplier announcements and status messages.</div></div><button class="btn" id="fiveSimLoadNotices" type="button">Load notices</button></div><div class="panel-body"><pre id="fiveSimNoticesOutput" class="supplier-note" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto">Notices have not been loaded.</pre></div></div>
 </section>
 
 <div class="toast" id="toast"></div>
@@ -1364,59 +1368,64 @@ $('resetMarketplaceCategories').addEventListener('click',()=>{
 
 /* NAVIGATION */
 
-/* 5SIM SUPPLIER CONNECTION */
-async function fiveSimRequest(path, options={}) {
-  if(!auth || !auth.currentUser) throw new Error("Sign in to the authorised admin account first.");
+/* 5SIM READ-ONLY SUPPLIER WORKSPACE */
+async function fiveSimRequest(path) {
+  if(!auth || !auth.currentUser) throw new Error("Sign in to the authorised administrator account first.");
   if(auth.currentUser.uid!==ADMIN_UID) throw new Error("This account is not authorised to access 5SIM management.");
   const token=await auth.currentUser.getIdToken();
-  const response=await fetch(path.startsWith("/")?path:"/api/5sim/"+path,{
-    ...options,
-    headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json",...(options.headers||{})}
+  const response=await fetch("/api/5sim/"+path.replace(/^\//,""),{
+    method:"GET",cache:"no-store",
+    headers:{"Authorization":"Bearer "+token,"Accept":"application/json"}
   });
-  let data={};
-  try { data=await response.json(); }
-  catch(error) { throw new Error("5SIM service returned an invalid response."); }
-  if(!response.ok || data.status==="error") throw new Error(data.error||data.message||"5SIM request failed ("+response.status+").");
-  return data;
+  const raw=await response.text();
+  let body;
+  try { body=raw?JSON.parse(raw):{}; }
+  catch { throw new Error("Cloudflare returned non-JSON (HTTP "+response.status+", "+(response.headers.get("content-type")||"unknown content type")+"). Check that functions/api/5sim files deployed with this admin file."); }
+  if(!response.ok || body.ok===false) throw new Error(body.error||"5SIM request failed (HTTP "+response.status+").");
+  return body.data!==undefined?body.data:body;
 }
-
-function fiveSimDisplayValue(value) {
-  if(value===undefined || value===null || value==="") return "—";
-  if(typeof value==="number") return value.toLocaleString("en-NG",{maximumFractionDigits:2});
-  return String(value);
+function fiveSimPrint(id,data) {
+  const node=$(id); if(!node)return;
+  node.textContent=JSON.stringify(data,null,2);
 }
-
+function fiveSimValue(obj,keys) {
+  for(const key of keys) if(obj && obj[key]!==undefined && obj[key]!==null) return obj[key];
+  return undefined;
+}
+async function fiveSimLoad(path,outputId,buttonId) {
+  const button=$(buttonId); if(button){button.disabled=true;button.dataset.oldText=button.textContent;button.textContent="Loading…";}
+  try { const data=await fiveSimRequest(path); fiveSimPrint(outputId,data); return data; }
+  catch(error) { const node=$(outputId); if(node)node.textContent="Could not load data: "+(error.message||String(error)); throw error; }
+  finally { if(button){button.disabled=false;button.textContent=button.dataset.oldText||"Load";} }
+}
 async function checkFiveSimConnection() {
-  const button=$("fiveSimCheckConnection");
-  const status=$("fiveSimStatus");
-  const balance=$("fiveSimBalance");
-  const rating=$("fiveSimRating");
-  button.disabled=true;
-  button.textContent="Checking…";
-  status.textContent="Checking…";
-  hideMessage("fiveSimMessage");
+  const button=$("fiveSimCheckConnection"),status=$("fiveSimStatus"),balance=$("fiveSimBalance"),rating=$("fiveSimRating");
+  button.disabled=true;button.textContent="Checking…";status.textContent="Checking…";hideMessage("fiveSimMessage");
   try {
     const data=await fiveSimRequest("profile");
-    const profile=data.profile||data.user||data.data||data;
-    const wallet=profile.balance ?? profile.wallet ?? profile.money;
-    const accountRating=profile.rating ?? profile.reputation;
-    balance.textContent=wallet===undefined?"Connected · balance unavailable":fiveSimDisplayValue(wallet);
-    rating.textContent=fiveSimDisplayValue(accountRating);
+    const profile=data.profile||data.user||data;
+    const wallet=fiveSimValue(profile,["balance","wallet","money","account_balance"]);
+    const accountRating=fiveSimValue(profile,["rating","reputation"]);
+    balance.textContent=wallet===undefined?"Connected · balance not supplied":(typeof wallet==="number"?wallet.toLocaleString("en-NG"):String(wallet));
+    rating.textContent=accountRating===undefined?"Not supplied":String(accountRating);
     status.textContent="Connected";
-    showMessage("fiveSimMessage","5SIM account connection successful. Supplier profile loaded.","success");
-    $("fiveSimWorkspaceNotice").textContent="5SIM profile connection is working. The remaining catalogue, pricing, orders and payments controls need their route response formats connected before they can safely be enabled.";
+    showMessage("fiveSimMessage","5SIM connection successful. Supplier profile loaded.","success");
   } catch(error) {
-    status.textContent="Connection failed";
-    balance.textContent="—";
-    rating.textContent="—";
-    showMessage("fiveSimMessage",readableError(error),"error");
-  } finally {
-    button.disabled=false;
-    button.textContent="Check connection";
-  }
+    status.textContent="Connection failed";balance.textContent="—";rating.textContent="—";
+    showMessage("fiveSimMessage",error.message||"Could not connect to 5SIM.","error");
+  } finally {button.disabled=false;button.textContent="Check connection";}
 }
-
 $("fiveSimCheckConnection").addEventListener("click",checkFiveSimConnection);
+$("fiveSimLoadCountries").addEventListener("click",async()=>{try{await fiveSimLoad("countries","fiveSimCountriesOutput","fiveSimLoadCountries");}catch(e){showMessage("fiveSimMessage",e.message,"error");}});
+$("fiveSimLoadProducts").addEventListener("click",async()=>{
+  const country=$("fiveSimCountry").value.trim().toLowerCase(),operator=$("fiveSimOperator").value.trim().toLowerCase()||"any";
+  if(!country){showMessage("fiveSimMessage","Enter a country code first.","error");return;}
+  try{await fiveSimLoad("products?country="+encodeURIComponent(country)+"&operator="+encodeURIComponent(operator),"fiveSimProductsOutput","fiveSimLoadProducts");}catch(e){showMessage("fiveSimMessage",e.message,"error");}
+});
+$("fiveSimLoadPrices").addEventListener("click",async()=>{try{await fiveSimLoad("prices","fiveSimPricesOutput","fiveSimLoadPrices");}catch(e){showMessage("fiveSimMessage",e.message,"error");}});
+$("fiveSimLoadOrders").addEventListener("click",async()=>{try{await fiveSimLoad("orders","fiveSimOrdersOutput","fiveSimLoadOrders");}catch(e){showMessage("fiveSimMessage",e.message,"error");}});
+$("fiveSimLoadPayments").addEventListener("click",async()=>{try{await fiveSimLoad("supplier-payments","fiveSimPaymentsOutput","fiveSimLoadPayments");}catch(e){showMessage("fiveSimMessage",e.message,"error");}});
+$("fiveSimLoadNotices").addEventListener("click",async()=>{try{await fiveSimLoad("notifications","fiveSimNoticesOutput","fiveSimLoadNotices");}catch(e){showMessage("fiveSimMessage",e.message,"error");}});
 
 function showSection(section) {
   const map={dashboard:"dashboardSection",products:"productsSection",inventory:"inventorySection",categoryLinks:"categoryLinksSection",marketplaceCategories:"marketplaceCategoriesSection",websiteManager:"websiteManagerSection",supplier:"supplierSection",xtralogs:"xtralogsSection",fiveSim:"fiveSimSection"};
