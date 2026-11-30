@@ -1062,14 +1062,18 @@ Your store products are not deleted. These settings only change how products are
 
 <section class="hidden" id="fiveSimSection">
  <div class="panel">
-  <div class="panel-head"><div><div class="panel-title">5SIM Management</div><div class="panel-desc">Dedicated workspace for legitimate business number rentals.</div></div><span class="small muted">Separate from XtraLogs</span></div>
+  <div class="panel-head"><div><div class="panel-title">5SIM Management</div><div class="panel-desc">Dedicated workspace for legitimate business number rentals.</div></div><button class="btn btn-primary" id="fiveSimCheckConnection" type="button">Check connection</button></div>
   <div class="panel-body">
-   <div class="error-box" style="display:block">5SIM server connection is not configured yet. This dashboard is a safe setup shell; no supplier requests or customer charges will be made until the secure Cloudflare API routes are added and tested.</div>
-   <div class="supplier-summary"><div class="supplier-stat"><small>Supplier balance</small><strong>Not connected</strong></div><div class="supplier-stat"><small>Account rating</small><strong>—</strong></div><div class="supplier-stat"><small>API status</small><strong>Not configured</strong></div></div>
+   <div class="hidden" id="fiveSimMessage" role="status" aria-live="polite"></div>
+   <div class="supplier-summary">
+    <div class="supplier-stat"><small>Supplier balance</small><strong id="fiveSimBalance">Not checked</strong></div>
+    <div class="supplier-stat"><small>Account rating</small><strong id="fiveSimRating">—</strong></div>
+    <div class="supplier-stat"><small>API status</small><strong id="fiveSimStatus">Not checked</strong></div>
+   </div>
+   <p class="supplier-note">This page is separate from XtraLogs. Supplier requests run through the secure Cloudflare API; the 5SIM token is never sent to this browser.</p>
   </div>
  </div>
- <div class="panel"><div class="panel-head"><div><div class="panel-title">Rental management</div><div class="panel-desc">Hosting/rental numbers for your own business communications.</div></div></div><div class="panel-body"><div class="form-grid"><div class="field"><label>Country</label><select disabled><option>Connect API to load countries</option></select></div><div class="field"><label>Operator</label><select disabled><option>Choose a country first</option></select></div><div class="field"><label>Rental duration</label><select disabled><option>3 hours</option><option>1 day</option><option>10 days</option><option>1 month</option></select></div></div><p class="supplier-note">Temporary OTP activation and third-party account verification are not included. Rental inbox access will be limited to communications legitimately intended for the rented business number.</p><button class="btn btn-primary" type="button" disabled>Rental catalogue will be available after API setup</button></div></div>
- <div class="panel"><div class="panel-head"><div><div class="panel-title">Pricing, orders and diagnostics</div><div class="panel-desc">Supplier costs, customer markup, rental history, payments and connection checks.</div></div></div><div class="panel-body"><div class="form-grid"><div class="field"><label>Markup (%)</label><input type="number" value="20" disabled></div><div class="field"><label>Fixed fee (₦)</label><input type="number" value="0" disabled></div></div><div class="toolbar" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" disabled>Save pricing</button><button class="btn" type="button" disabled>Load rental orders</button><button class="btn" type="button" disabled>Load payments</button><button class="btn" type="button" disabled>Run diagnostics</button></div></div></div>
+ <div class="panel"><div class="panel-head"><div><div class="panel-title">Business rental workspace</div><div class="panel-desc">For numbers used to receive communications intended for your own business.</div></div></div><div class="panel-body"><p class="supplier-note">The current integration check verifies the supplier account connection first. Temporary OTP activation and third-party account verification are not supported here.</p><div class="empty-state" id="fiveSimWorkspaceNotice">Check the 5SIM connection above. Catalogue and rental controls will be enabled only after their matching API routes are verified.</div></div></div>
 </section>
 
 <div class="toast" id="toast"></div>
@@ -1360,6 +1364,60 @@ $('resetMarketplaceCategories').addEventListener('click',()=>{
 
 /* NAVIGATION */
 
+/* 5SIM SUPPLIER CONNECTION */
+async function fiveSimRequest(path, options={}) {
+  if(!auth || !auth.currentUser) throw new Error("Sign in to the authorised admin account first.");
+  if(auth.currentUser.uid!==ADMIN_UID) throw new Error("This account is not authorised to access 5SIM management.");
+  const token=await auth.currentUser.getIdToken();
+  const response=await fetch(path.startsWith("/")?path:"/api/5sim/"+path,{
+    ...options,
+    headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json",...(options.headers||{})}
+  });
+  let data={};
+  try { data=await response.json(); }
+  catch(error) { throw new Error("5SIM service returned an invalid response."); }
+  if(!response.ok || data.status==="error") throw new Error(data.error||data.message||"5SIM request failed ("+response.status+").");
+  return data;
+}
+
+function fiveSimDisplayValue(value) {
+  if(value===undefined || value===null || value==="") return "—";
+  if(typeof value==="number") return value.toLocaleString("en-NG",{maximumFractionDigits:2});
+  return String(value);
+}
+
+async function checkFiveSimConnection() {
+  const button=$("fiveSimCheckConnection");
+  const status=$("fiveSimStatus");
+  const balance=$("fiveSimBalance");
+  const rating=$("fiveSimRating");
+  button.disabled=true;
+  button.textContent="Checking…";
+  status.textContent="Checking…";
+  hideMessage("fiveSimMessage");
+  try {
+    const data=await fiveSimRequest("profile");
+    const profile=data.profile||data.user||data.data||data;
+    const wallet=profile.balance ?? profile.wallet ?? profile.money;
+    const accountRating=profile.rating ?? profile.reputation;
+    balance.textContent=wallet===undefined?"Connected · balance unavailable":fiveSimDisplayValue(wallet);
+    rating.textContent=fiveSimDisplayValue(accountRating);
+    status.textContent="Connected";
+    showMessage("fiveSimMessage","5SIM account connection successful. Supplier profile loaded.","success");
+    $("fiveSimWorkspaceNotice").textContent="5SIM profile connection is working. The remaining catalogue, pricing, orders and payments controls need their route response formats connected before they can safely be enabled.";
+  } catch(error) {
+    status.textContent="Connection failed";
+    balance.textContent="—";
+    rating.textContent="—";
+    showMessage("fiveSimMessage",readableError(error),"error");
+  } finally {
+    button.disabled=false;
+    button.textContent="Check connection";
+  }
+}
+
+$("fiveSimCheckConnection").addEventListener("click",checkFiveSimConnection);
+
 function showSection(section) {
   const map={dashboard:"dashboardSection",products:"productsSection",inventory:"inventorySection",categoryLinks:"categoryLinksSection",marketplaceCategories:"marketplaceCategoriesSection",websiteManager:"websiteManagerSection",supplier:"supplierSection",xtralogs:"xtralogsSection",fiveSim:"fiveSimSection"};
   Object.entries(map).forEach(([key,id])=>$(id).classList.toggle("hidden",key!==section));
@@ -1386,6 +1444,7 @@ function showSection(section) {
   if(section==="websiteManager") loadWebsiteSettings();
   if(section==="supplier") autoLoadSupplierSection();
   if(section==="xtralogs") { loadXtraPricingSettings(); checkXtraBalance(); }
+  if(section==="fiveSim") checkFiveSimConnection();
 }
 
 document.querySelectorAll(".nav-link[data-section]").forEach(button=>{
