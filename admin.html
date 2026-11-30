@@ -773,6 +773,7 @@ html,body{background:#050b1b!important;color:#edf6ff!important}
 <button class="nav-link" data-section="websiteManager"><span class="nav-icon">⚙</span>Website Manager</button>
 <button class="nav-link" data-section="supplier"><span class="nav-icon">⇄</span>Supplier API</button>
 <button class="nav-link" data-section="xtralogs"><span class="nav-icon">✦</span>XtraLogs Tools</button>
+<button class="nav-link" data-section="fiveSim"><span class="nav-icon">▣</span>5SIM Management</button>
 <a class="nav-link" href="customers.html"><span class="nav-icon">♙</span>Customers</a>
 <a class="nav-link" href="wallet-funding.html"><span class="nav-icon">↗</span>Funding requests</a>
 <a class="nav-link" href="admin-referrals.html"><span class="nav-icon">♧</span>Referral management</a>
@@ -1058,6 +1059,19 @@ Your store products are not deleted. These settings only change how products are
 <div class="modal-foot"><button class="btn" id="closeInventoryModalBottom" type="button">Close</button></div>
 </div>
 </div>
+
+<section class="hidden" id="fiveSimSection">
+ <div class="panel">
+  <div class="panel-head"><div><div class="panel-title">5SIM Management</div><div class="panel-desc">Dedicated workspace for legitimate business number rentals.</div></div><span class="small muted">Separate from XtraLogs</span></div>
+  <div class="panel-body">
+   <div class="error-box" style="display:block">5SIM server connection is not configured yet. This dashboard is a safe setup shell; no supplier requests or customer charges will be made until the secure Cloudflare API routes are added and tested.</div>
+   <div class="supplier-summary"><div class="supplier-stat"><small>Supplier balance</small><strong>Not connected</strong></div><div class="supplier-stat"><small>Account rating</small><strong>—</strong></div><div class="supplier-stat"><small>API status</small><strong>Not configured</strong></div></div>
+  </div>
+ </div>
+ <div class="panel"><div class="panel-head"><div><div class="panel-title">Rental management</div><div class="panel-desc">Hosting/rental numbers for your own business communications.</div></div></div><div class="panel-body"><div class="form-grid"><div class="field"><label>Country</label><select disabled><option>Connect API to load countries</option></select></div><div class="field"><label>Operator</label><select disabled><option>Choose a country first</option></select></div><div class="field"><label>Rental duration</label><select disabled><option>3 hours</option><option>1 day</option><option>10 days</option><option>1 month</option></select></div></div><p class="supplier-note">Temporary OTP activation and third-party account verification are not included. Rental inbox access will be limited to communications legitimately intended for the rented business number.</p><button class="btn btn-primary" type="button" disabled>Rental catalogue will be available after API setup</button></div></div>
+ <div class="panel"><div class="panel-head"><div><div class="panel-title">Pricing, orders and diagnostics</div><div class="panel-desc">Supplier costs, customer markup, rental history, payments and connection checks.</div></div></div><div class="panel-body"><div class="form-grid"><div class="field"><label>Markup (%)</label><input type="number" value="20" disabled></div><div class="field"><label>Fixed fee (₦)</label><input type="number" value="0" disabled></div></div><div class="toolbar" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" disabled>Save pricing</button><button class="btn" type="button" disabled>Load rental orders</button><button class="btn" type="button" disabled>Load payments</button><button class="btn" type="button" disabled>Run diagnostics</button></div></div></div>
+</section>
+
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
@@ -1347,7 +1361,7 @@ $('resetMarketplaceCategories').addEventListener('click',()=>{
 /* NAVIGATION */
 
 function showSection(section) {
-  const map={dashboard:"dashboardSection",products:"productsSection",inventory:"inventorySection",categoryLinks:"categoryLinksSection",marketplaceCategories:"marketplaceCategoriesSection",websiteManager:"websiteManagerSection",supplier:"supplierSection",xtralogs:"xtralogsSection"};
+  const map={dashboard:"dashboardSection",products:"productsSection",inventory:"inventorySection",categoryLinks:"categoryLinksSection",marketplaceCategories:"marketplaceCategoriesSection",websiteManager:"websiteManagerSection",supplier:"supplierSection",xtralogs:"xtralogsSection",fiveSim:"fiveSimSection"};
   Object.entries(map).forEach(([key,id])=>$(id).classList.toggle("hidden",key!==section));
   document.querySelectorAll(".nav-link[data-section]").forEach(button=>{
     button.classList.toggle("active",button.dataset.section===section);
@@ -1360,7 +1374,8 @@ function showSection(section) {
     marketplaceCategories:["Category Manager","Arrange customer categories and choose their products"],
     websiteManager:["Website Manager","Control homepage content and promotions"],
     supplier:["Supplier API","Connect Spencer Acc Store and import products"],
-    xtralogs:["XtraLogs Tools","Connect service catalogues and manage customer pricing"]
+    xtralogs:["XtraLogs Tools","Connect service catalogues and manage customer pricing"],
+    fiveSim:["5SIM Management","Manage business number rentals, pricing and supplier records"]
   };
   $("pageTitle").textContent=titles[section][0];
   $("pageSubtitle").textContent=titles[section][1];
