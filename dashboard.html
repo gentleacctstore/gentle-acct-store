@@ -378,63 +378,47 @@ body.gentle-loading{overflow:auto!important}
 <body class="gentle-loading">
 <div class="page">
 
-<header class="top-header marketplace-header">
-  <div class="top-header-row">
-    <a class="gl-wordmark" href="dashboard.html" aria-label="GentleLogs home">GentleLogs<span>.</span></a>
-    <button class="header-icon" type="button" onclick="enableGentleNotifications()" aria-label="Notifications">
-      <i class="fa-regular fa-bell"></i>
-    </button>
+<header class="top-header marketplace-header gl-buy-header">
+  <div class="gl-buy-header-row">
+    <a class="gl-back-link" href="home.html" aria-label="Back to home"><i class="fa-solid fa-arrow-left"></i><span>Back</span></a>
+    <div class="gl-header-balance" id="headerBalance">₦0.00</div>
+    <a class="gl-orders-link" href="orders.html"><i class="fa-solid fa-clock-rotate-left"></i><span>Orders</span></a>
   </div>
 </header>
 
-<main class="marketplace-main">
-  <section class="section marketplace-search-section">
-    <div class="search-box">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <input type="search" id="searchInput"
-             placeholder="Search logs..."
-             autocomplete="off"
-             aria-label="Search logs">
-    </div>
-  </section>
-
+<main class="marketplace-main gl-buy-main">
   <section class="gl-market-hero gl-reveal" aria-label="Marketplace introduction">
     <div class="gl-hero-copy">
       <div class="gl-hero-eyebrow"><span class="gl-live-dot"></span> YOUR DIGITAL MARKETPLACE</div>
-      <h2>Everything you need, all in one place.</h2>
-      <p>Explore available products, compare options and get started in just a few taps.</p>
-      <a class="gl-hero-cta" href="#productsContainer" onclick="scrollToProducts(event)">
-        Explore marketplace <i class="fa-solid fa-arrow-right"></i>
-      </a>
+      <h2>Buy Accounts</h2>
+      <p>Aged &amp; verified social media accounts — delivered instantly.</p>
     </div>
     <div class="gl-hero-art" aria-hidden="true">
       <div class="gl-hero-ring"></div>
-      <div class="gl-hero-core"><i class="fa-solid fa-cubes-stacked"></i></div>
+      <div class="gl-hero-core"><i class="fa-solid fa-layer-group"></i></div>
     </div>
   </section>
-  <section class="gl-market-stats gl-reveal gl-reveal-delay" aria-label="Marketplace overview">
-    <div class="gl-stat"><div class="gl-stat-icon"><i class="fa-solid fa-boxes-stacked"></i></div><strong id="glProductCount">—</strong><span>Products listed</span></div>
-    <div class="gl-stat"><div class="gl-stat-icon"><i class="fa-solid fa-layer-group"></i></div><strong id="glCategoryCount">—</strong><span>Categories</span></div>
-    <div class="gl-stat"><div class="gl-stat-icon"><i class="fa-solid fa-bolt"></i></div><strong>Quick</strong><span>Easy checkout</span></div>
+
+  <section class="gl-wallet-strip gl-reveal" aria-label="Wallet balance">
+    <div class="gl-wallet-label"><i class="fa-solid fa-wallet"></i><span>WALLET BALANCE</span></div>
+    <strong id="walletLargeBalance">₦0.00</strong>
   </section>
 
-
-  <section class="section marketplace-categories">
-    <div class="section-heading">
-      <h2>Explore Categories</h2>
+  <section class="section marketplace-search-section gl-buy-search">
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="search" id="searchInput" placeholder="Search products..." autocomplete="off" aria-label="Search products">
     </div>
+  </section>
+
+  <section class="section marketplace-categories gl-buy-categories">
+    <div class="section-heading"><h2>Explore Categories</h2></div>
     <div class="category-scroll" id="categoryButtons">
-      <button class="category-btn active" type="button"
-              data-category="all" onclick="selectCategory('all')">All</button>
+      <button class="category-btn active" type="button" data-category="all" onclick="selectCategory('all')">All</button>
     </div>
   </section>
-
-
-
 
   <section id="productsContainer" aria-live="polite" aria-busy="true"></section>
-
-
 </main>
 </div>
 
@@ -906,6 +890,10 @@ function buyProduct(productId) {
   dashboardLoading = true;
   currentUser = user;
 
+  // Load the wallet independently so the marketplace can render without waiting.
+  // The compact Buy Accounts layout has headerBalance and walletLargeBalance.
+  loadWallet();
+
   try {
     // Marketplace only: don't wait for wallet, order or referral queries here.
     await loadProducts();
@@ -964,9 +952,12 @@ async function loadWallet() {
 
   const formatted = formatMoney(walletBalance);
 
-  document.getElementById("headerBalance").textContent = formatted;
-  document.getElementById("walletBalance").textContent = formatted;
-  document.getElementById("walletLargeBalance").textContent = formatted;
+  // Update only elements present on this page. Older dashboard balance IDs
+  // are not part of the compact Buy Accounts layout.
+  ["headerBalance", "walletLargeBalance", "walletBalance"].forEach(function(id) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = formatted;
+  });
 }
 
 /* ORDERS */
@@ -1406,6 +1397,178 @@ document.addEventListener("keydown",event=>{
 }
 @media(prefers-reduced-motion:reduce){
  #gentleBuyLoader .loader-spinner,#loader .loader-spinner{animation:none!important}
+}
+
+/* BUY ACCOUNTS LAYOUT — orange GentleLogs edition */
+:root{--gl-buy-orange:#E87535;--gl-buy-orange-dark:#C96532;--gl-buy-ink:#252A30;--gl-buy-muted:#7C828A;--gl-buy-line:#E8E7F2}
+body{background:#F5F5FA;color:var(--gl-buy-ink)}
+.top-header.marketplace-header.gl-buy-header{position:sticky;top:0;padding:15px 18px;background:#fff!important;border-bottom:1px solid var(--gl-buy-line)!important;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.gl-buy-header-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:13px;min-height:48px}
+.gl-back-link{display:inline-flex;align-items:center;gap:9px;color:#4D527D;font-size:15px;font-weight:800;white-space:nowrap}
+.gl-back-link i{font-size:18px}
+.gl-header-balance{color:#18B88A;font-size:15px;font-weight:900;white-space:nowrap}
+.gl-orders-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:43px;padding:0 14px;border:1px solid #E3E4F1;border-radius:15px;background:#F8F8FC;color:#4D527D;font-size:14px;font-weight:850;white-space:nowrap}
+.gl-buy-main{padding:22px 18px 32px!important}
+.gl-market-hero{min-height:190px;margin:0 0 22px;padding:25px 22px;border:0;border-radius:29px;background:linear-gradient(118deg,#17135B 0%,#17135B 55%,#2923A0 100%);box-shadow:0 12px 27px rgba(28,25,110,.12)}
+.gl-market-hero:before{background:radial-gradient(circle,rgba(232,117,53,.48),rgba(232,117,53,.08) 56%,transparent 70%)}
+.gl-market-hero:after{border-color:rgba(255,255,255,.12);box-shadow:0 0 0 18px rgba(255,255,255,.018),0 0 0 38px rgba(255,255,255,.014)}
+.gl-hero-eyebrow{color:#FFC49F}
+.gl-hero-copy h2{font-size:clamp(24px,5.2vw,34px);letter-spacing:-1px}
+.gl-hero-copy p{font-size:12px;color:rgba(255,255,255,.67)}
+.gl-hero-art{flex-basis:104px;height:104px}
+.gl-hero-ring{width:100px;height:100px}
+.gl-hero-core{width:72px;height:72px;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.07))}
+.gl-hero-core i{color:#fff;font-size:30px}
+.gl-wallet-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:78px;margin:0 0 20px;padding:17px 18px;border:1px solid #E4E4F0;border-radius:23px;background:#fff;box-shadow:0 5px 18px rgba(35,35,90,.035)}
+.gl-wallet-label{display:flex;align-items:center;gap:12px;color:#9699B4;font-size:13px;font-weight:900;letter-spacing:1px}
+.gl-wallet-label i{color:var(--gl-buy-orange);font-size:19px}
+.gl-wallet-strip>strong{color:#18B88A;font-size:20px;font-weight:900;white-space:nowrap}
+.gl-buy-search{margin-top:0!important}
+.gl-buy-search .search-box{height:68px;padding:0 18px;border:1px solid #E4E4F0;border-radius:23px;box-shadow:none}
+.gl-buy-search .search-box i{color:#9699B4;font-size:20px}
+.gl-buy-search .search-box input{font-size:16px;color:#4D527D}
+.gl-buy-search .search-box input::placeholder{color:#9699B4}
+.gl-buy-categories{margin-top:18px!important}
+.gl-buy-categories .section-heading{margin-bottom:12px}
+.gl-buy-categories .section-heading h2{font-size:18px}
+.category-scroll{gap:9px;padding:2px 1px 8px}
+.category-btn{padding:11px 17px;border:1px solid #E3E4F1;border-radius:30px;background:#fff;color:#565A78;font-size:12px}
+.category-btn.active{border-color:var(--gl-buy-orange);background:var(--gl-buy-orange);color:#fff;box-shadow:0 6px 14px rgba(232,117,53,.22)}
+#productsContainer{margin-top:18px}
+@media(max-width:600px){.gl-buy-main{padding:20px 16px 30px!important}.gl-market-hero{min-height:190px;padding:22px 19px;border-radius:26px}.gl-hero-art{flex-basis:88px;height:88px}.gl-hero-ring{width:84px;height:84px}.gl-hero-core{width:62px;height:62px}.gl-hero-core i{font-size:25px}.gl-wallet-strip{min-height:74px;padding:15px 16px}.gl-wallet-label{font-size:12px;gap:9px}.gl-wallet-strip>strong{font-size:18px}.gl-buy-search .search-box{height:62px}.gl-orders-link{min-height:41px;padding:0 11px;font-size:13px}.gl-header-balance{font-size:14px}.gl-back-link{font-size:14px}}
+@media(max-width:370px){.gl-buy-header-row{gap:8px}.gl-orders-link{gap:6px;padding:0 9px}.gl-market-hero{padding:20px 15px}.gl-hero-art{flex-basis:70px}.gl-hero-ring{width:70px;height:70px}.gl-hero-core{width:54px;height:54px}}
+</style>
+
+
+
+<style id="gentlelogs-buy-layout-compact">
+/* Compact sizing to match the supplied Buy Accounts reference on mobile. */
+.gl-buy-header-row{grid-template-columns:minmax(0,1fr) auto auto;gap:10px;min-height:34px}
+.gl-buy-header{padding:12px 16px!important}
+.gl-back-link{gap:7px;font-size:14px}
+.gl-back-link i{font-size:16px}
+.gl-header-balance{font-size:13px}
+.gl-orders-link{min-height:34px;padding:0 11px;border-radius:12px;gap:7px;font-size:12px}
+.gl-orders-link i{font-size:14px}
+.gl-buy-main{padding:16px 16px 26px!important}
+.gl-market-hero{min-height:122px;margin:0 0 20px;padding:18px 17px;border-radius:23px}
+.gl-hero-eyebrow{margin-bottom:7px;font-size:8px;letter-spacing:1.25px}
+.gl-live-dot{width:6px;height:6px}
+.gl-hero-copy{max-width:250px}
+.gl-hero-copy h2{max-width:235px;font-size:20px;line-height:1.08;letter-spacing:-.65px}
+.gl-hero-copy p{max-width:225px;margin-top:7px;font-size:10px;line-height:1.45}
+.gl-hero-cta{margin-top:10px;padding:7px 11px;border-radius:9px;font-size:9px}
+.gl-hero-art{flex-basis:72px;height:72px}
+.gl-hero-ring{width:68px;height:68px}
+.gl-hero-ring:before{width:6px;height:6px;top:4px;left:10px}
+.gl-hero-core{width:48px;height:48px;border-radius:15px}
+.gl-hero-core i{font-size:21px}
+.gl-wallet-strip{min-height:48px;margin:0 0 16px;padding:10px 14px;border-radius:17px;gap:8px}
+.gl-wallet-label{gap:8px;font-size:10px;letter-spacing:.7px}
+.gl-wallet-label i{font-size:15px}
+.gl-wallet-strip>strong{font-size:15px}
+.gl-buy-search .search-box{height:48px;padding:0 14px;border-radius:17px}
+.gl-buy-search .search-box i{font-size:16px}
+.gl-buy-search .search-box input{font-size:13px}
+.gl-buy-categories{margin-top:13px!important}
+.gl-buy-categories .section-heading{margin-bottom:8px}
+.gl-buy-categories .section-heading h2{font-size:15px}
+.category-scroll{gap:7px;padding:1px 1px 6px}
+.category-btn{padding:7px 12px;font-size:10px}
+#productsContainer{margin-top:14px}
+@media(max-width:600px){
+ .gl-buy-header{padding:12px 16px!important}
+ .gl-buy-main{padding:16px 16px 24px!important}
+ .gl-market-hero{min-height:122px;margin-bottom:20px;padding:18px 17px;border-radius:23px}
+ .gl-hero-art{flex-basis:72px;height:72px}
+ .gl-hero-ring{width:68px;height:68px}
+ .gl-hero-core{width:48px;height:48px}
+ .gl-hero-core i{font-size:21px}
+ .gl-wallet-strip{min-height:48px;padding:10px 14px}
+ .gl-wallet-label{font-size:10px}
+ .gl-wallet-strip>strong{font-size:15px}
+ .gl-buy-search .search-box{height:48px}
+ .gl-orders-link{min-height:34px;padding:0 10px;font-size:12px}
+ .gl-header-balance{font-size:13px}
+ .gl-back-link{font-size:14px}
+}
+@media(max-width:370px){
+ .gl-buy-header-row{gap:7px}
+ .gl-orders-link{gap:5px;padding:0 8px;font-size:11px}
+ .gl-header-balance{font-size:12px}
+ .gl-market-hero{padding:16px 13px}
+ .gl-hero-copy h2{font-size:18px}
+ .gl-hero-copy p{font-size:9px}
+ .gl-hero-art{flex-basis:62px}
+ .gl-hero-ring{width:60px;height:60px}
+ .gl-hero-core{width:43px;height:43px}
+}
+
+/* Exact compact proportions from the supplied Buy Accounts reference */
+:root{--gl-buy-line:#E5E5F0}
+body{background:#F5F5FA!important}
+.top-header.marketplace-header.gl-buy-header{
+  padding:calc(env(safe-area-inset-top) + 7px) 16px 10px!important;
+  min-height:0!important;background:#fff!important;border-bottom:1px solid #E5E5F0!important;
+}
+.gl-buy-header-row{min-height:37px!important;gap:10px!important;grid-template-columns:minmax(0,1fr) auto auto!important}
+.gl-back-link{gap:7px!important;font-size:14px!important;color:#C96532!important}
+.gl-back-link i{font-size:17px!important}
+.gl-header-balance{font-size:14px!important;color:#18B88A!important}
+.gl-orders-link{min-height:34px!important;padding:0 12px!important;border:1px solid #E5E5F0!important;border-radius:12px!important;background:#F8F8FC!important;color:#C96532!important;font-size:13px!important;gap:7px!important}
+.gl-buy-main{padding:20px 16px 28px!important}
+.gl-market-hero{
+  min-height:122px!important;height:122px!important;margin:0 0 20px!important;padding:17px 18px!important;
+  border:0!important;border-radius:22px!important;
+  background:linear-gradient(118deg,#C95D2D 0%,#E87535 58%,#F39A68 100%)!important;
+  box-shadow:0 8px 18px rgba(201,101,50,.13)!important;
+}
+.gl-market-hero:before{background:radial-gradient(circle,rgba(255,255,255,.25),rgba(255,255,255,.04) 56%,transparent 70%)!important}
+.gl-market-hero:after{border-color:rgba(255,255,255,.16)!important;box-shadow:0 0 0 14px rgba(255,255,255,.025),0 0 0 29px rgba(255,255,255,.018)!important}
+.gl-hero-copy{max-width:250px!important}
+.gl-hero-eyebrow{font-size:8px!important;letter-spacing:1.15px!important;margin-bottom:8px!important;color:#FFE0CE!important}
+.gl-live-dot{width:6px!important;height:6px!important}
+.gl-hero-copy h2{font-size:19px!important;line-height:1.12!important;letter-spacing:-.55px!important;color:#fff!important}
+.gl-hero-copy p{max-width:230px!important;margin-top:7px!important;font-size:10px!important;line-height:1.5!important;color:rgba(255,255,255,.78)!important}
+.gl-hero-art{flex:0 0 68px!important;width:68px!important;height:68px!important}
+.gl-hero-ring{width:66px!important;height:66px!important}
+.gl-hero-ring:before{width:6px!important;height:6px!important;top:4px!important;left:10px!important}
+.gl-hero-core{width:45px!important;height:45px!important;border-radius:14px!important;background:rgba(255,255,255,.17)!important;border-color:rgba(255,255,255,.25)!important}
+.gl-hero-core i{font-size:20px!important;color:#fff!important}
+.gl-wallet-strip{min-height:48px!important;height:48px!important;margin:0 0 16px!important;padding:0 15px!important;border:1px solid #E5E5F0!important;border-radius:17px!important;background:#fff!important;box-shadow:none!important}
+.gl-wallet-label{gap:9px!important;font-size:11px!important;letter-spacing:.65px!important;color:#9699B4!important}
+.gl-wallet-label i{font-size:15px!important}
+.gl-wallet-strip>strong{font-size:17px!important;color:#18B88A!important}
+.gl-buy-search{margin:0!important}
+.gl-buy-search .search-box{height:48px!important;padding:0 15px!important;border:1px solid #E5E5F0!important;border-radius:17px!important;background:#fff!important;box-shadow:none!important;gap:10px!important}
+.gl-buy-search .search-box i{font-size:17px!important;color:#9699B4!important}
+.gl-buy-search .search-box input{font-size:14px!important;color:#4D527D!important}
+.gl-buy-search .search-box input::placeholder{color:#9699B4!important}
+.gl-buy-categories{margin-top:13px!important}
+.gl-buy-categories .section-heading{display:none!important}
+.category-scroll{gap:8px!important;padding:0 0 5px!important}
+.category-btn{min-height:29px!important;padding:5px 13px!important;border:1px solid #E3E4F1!important;border-radius:22px!important;background:#fff!important;color:#565A78!important;font-size:11px!important;line-height:1.2!important}
+.category-btn.active{border-color:#E87535!important;background:#E87535!important;color:#fff!important;box-shadow:0 3px 8px rgba(232,117,53,.18)!important}
+#productsContainer{margin-top:14px!important}
+@media(max-width:600px){
+ .top-header.marketplace-header.gl-buy-header{padding:calc(env(safe-area-inset-top) + 7px) 16px 10px!important}
+ .gl-buy-main{padding:20px 16px 28px!important}
+ .gl-market-hero{min-height:122px!important;height:122px!important;padding:17px 18px!important;border-radius:22px!important}
+ .gl-hero-art{flex:0 0 68px!important;width:68px!important;height:68px!important}
+ .gl-hero-ring{width:66px!important;height:66px!important}
+ .gl-hero-core{width:45px!important;height:45px!important}
+ .gl-wallet-strip{min-height:48px!important;height:48px!important;padding:0 15px!important}
+ .gl-buy-search .search-box{height:48px!important}
+ .gl-orders-link{min-height:34px!important;padding:0 12px!important;font-size:13px!important}
+}
+@media(max-width:370px){
+ .gl-buy-header-row{gap:7px!important}
+ .gl-back-link{font-size:13px!important}
+ .gl-orders-link{padding:0 9px!important;font-size:12px!important}
+ .gl-market-hero{padding:15px 13px!important}
+ .gl-hero-art{flex-basis:58px!important;width:58px!important}
+ .gl-hero-copy h2{font-size:18px!important}
+ .gl-hero-copy p{font-size:9px!important}
 }
 </style>
 
