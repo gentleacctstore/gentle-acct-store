@@ -308,7 +308,7 @@ function watchPaymentApproval(requestRef){
 }
 async function recordPayment(){
   if(busy||requestSubmitted)return;
-  if(!authReady||!currentUser||!accountCopied||!Number.isSafeInteger(amount)||amount<MIN_AMOUNT||amount>MAX_AMOUNT)return;
+  if(!authReady||!currentUser||!paymentWaitElapsed||!Number.isSafeInteger(amount)||amount<MIN_AMOUNT||amount>MAX_AMOUNT)return;
   if(!window.firebaseDB||!window.firebase){showStatus("The payment service is unavailable. Please try again later.","error");return;}
   $("confirmModal").classList.add("hidden");
   const submittingUser=currentUser;busy=true;$("yesConfirmButton").disabled=true;showWaitingScreen();
@@ -318,6 +318,17 @@ async function recordPayment(){
     const accountName=(submittingUser.displayName&&submittingUser.displayName.trim())||submittingUser.email||"Name not provided";
     await requestRef.set({userId:submittingUser.uid,accountName:accountName,userEmail:submittingUser.email||"",amount:amount,reference:reference,status:"pending",paymentMethod:"moniepoint_manual_transfer",createdAt:window.firebase.firestore.FieldValue.serverTimestamp()});
     requestSubmitted=true;
+    fundingReference=reference;
+    const receiptMessage=[
+      "Hello GentleLogs, I have made a bank transfer and need help with confirmation.",
+      "Payment reference: "+reference,
+      "Amount: "+formatNaira(amount),
+      "Account name: ALMUSTAPHA ABDULAZEEZ",
+      "Bank: OPay",
+      "I will attach my transfer receipt here."
+    ].join("\n");
+    $("whatsappButton").href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(receiptMessage);
+    receiptSection.classList.remove("hidden");
     completeButton.innerHTML='<i class="fa-solid fa-clock"></i> Awaiting Confirmation';
     completeButton.disabled=true;copyAccountButton.disabled=true;
     if(copyTimer){clearTimeout(copyTimer);copyTimer=null;}
