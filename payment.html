@@ -58,16 +58,6 @@ main{padding:19px 14px 22px}
 .ref-label{font-size:9px;color:var(--muted);margin-bottom:4px}
 .ref-value{font-size:12px;font-weight:700;color:var(--navy);overflow-wrap:anywhere}
 footer{text-align:center;padding:0 15px;color:#9299A3;font-size:9px}
- 
-.account-intro{text-align:center;padding:17px 5px 8px}
-.account-symbol{width:54px;height:54px;border-radius:18px;margin:0 auto 13px;background:linear-gradient(145deg,#FFF1E8,#FFE2D0);color:#E87535;display:grid;place-items:center;font-size:21px}
-.account-intro h2{font-size:16px;color:#0B1120;margin-bottom:6px}
-.account-intro p{font-size:10px;line-height:1.7;color:#78877D;max-width:260px;margin:0 auto}
-.account-intro .button{margin-top:17px;min-height:47px;font-size:12px;border-radius:13px}
-.account-foot{font-size:9px;color:#78877D;margin-top:13px}
-.account-foot i{color:#E87535;margin-right:4px}
-.account-banner{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#FFF8F2;border:1px solid #F3E1D4;border-radius:11px;padding:10px;margin:4px 0 10px;color:#C96532}
-.account-banner span{font-size:10px;font-weight:700}.account-banner small{font-size:9px;color:#64816D}
 .hidden{display:none!important}
 /* Custom confirmation */
 .modal-backdrop{position:fixed;inset:0;background:rgba(7,13,25,.62);display:flex;align-items:center;justify-content:center;padding:20px;z-index:30}
@@ -83,7 +73,7 @@ footer{text-align:center;padding:0 15px;color:#9299A3;font-size:9px}
 .loader-screen{position:fixed;inset:0;z-index:50;background:var(--navy);display:flex;align-items:center;justify-content:center;padding:25px;transition:opacity .25s,visibility .25s}
 .loader-screen.off{opacity:0;visibility:hidden;pointer-events:none}
 .loader-content{text-align:center;width:100%;max-width:280px;color:#fff}
-.brand-mark{width:54px;height:54px;border-radius:17px;background:linear-gradient(140deg,#F39A62,#E87535);display:grid;place-items:center;margin:0 auto 14px;color:#E87535;font-size:40px;font-weight:700;box-shadow:none}
+.brand-mark{width:54px;height:54px;border-radius:17px;background:linear-gradient(140deg,#F39A62,#E87535);display:grid;place-items:center;margin:0 auto 14px;color:#fff;font-size:23px;font-weight:700;box-shadow:0 9px 30px rgba(232,117,53,.2)}
 .loader-brand{font-size:19px;font-weight:700;letter-spacing:.2px}
 .loader-brand span{color:#F39A62}
 .loader-caption{font-size:11px;color:#AAB4C4;margin-top:8px;line-height:1.6}
@@ -96,16 +86,6 @@ footer{text-align:center;padding:0 15px;color:#9299A3;font-size:9px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .checking-box h2{font-size:17px;margin-bottom:7px}
 .checking-box p{font-size:11px;line-height:1.7;color:#B7C0CE}
-.confirmation-countdown{margin:20px auto 0;max-width:270px;padding:13px 15px;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:rgba(255,255,255,.055)}
-.countdown-label{font-size:10px;color:#B7C0CE;margin-bottom:7px}
-.countdown-time{font-size:30px;line-height:1;font-weight:700;letter-spacing:1px;color:#F39A62;font-variant-numeric:tabular-nums}
-.countdown-track{height:4px;margin-top:12px;border-radius:20px;background:rgba(255,255,255,.13);overflow:hidden}
-.countdown-track span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#E87535,#F5B17F);transform-origin:left;transition:transform .25s linear}
-.whatsapp-fallback{width:100%;max-width:310px;margin:20px auto 0;padding:17px 15px;border-radius:15px;border:1px solid rgba(120,215,164,.22);background:rgba(255,255,255,.07);text-align:left}
-.whatsapp-fallback h3{font-size:14px;color:#fff;margin:0 0 7px}
-.whatsapp-fallback p{font-size:11px;color:#C7D2DF;line-height:1.7}
-.whatsapp-fallback .whatsapp-btn{margin-top:13px;text-decoration:none;min-height:45px;border-radius:11px}
-.whatsapp-fallback .fallback-note{font-size:9px;color:#AAB4C4;margin-top:9px}
 .checking-box.payment-approved .spinner,.checking-box.payment-rejected .spinner{display:none}
 .checking-box.payment-approved{
   max-width:360px;width:100%;padding:30px 23px 24px;
@@ -126,7 +106,7 @@ footer{text-align:center;padding:0 15px;color:#9299A3;font-size:9px}
   border:0;border-radius:12px;background:linear-gradient(110deg,#E87535,#F18A4D);
   color:#fff;font:700 12px "Space Grotesk",sans-serif;
   display:flex;align-items:center;justify-content:center;gap:9px;
-  box-shadow:0 8px 22px rgba(20,122,72,.22);
+  box-shadow:0 8px 22px rgba(232,117,53,.22);
 }
 .success-home-btn:active{transform:scale(.985)}
 .checking-box.payment-rejected h2{color:#FCA5A5}
@@ -135,11 +115,11 @@ footer{text-align:center;padding:0 15px;color:#9299A3;font-size:9px}
 </style>
 </head>
 <body>
-<div class="loader-screen" id="pageLoader" role="status" aria-live="polite" aria-label="Loading payment page">
+<div class="loader-screen" id="pageLoader" aria-live="polite">
   <div class="loader-content">
-    <div class="brand-mark">G</div>
+    <div class="brand-mark"><i class="fa-solid fa-bolt"></i></div>
     <div class="loader-brand">Gentle<span>Logs</span></div>
-    <p class="loader-caption">Preparing your wallet…</p>
+    <p class="loader-caption">Preparing your secure payment page…</p>
     <div class="loader-track"><span></span></div>
   </div>
 </div>
@@ -156,18 +136,9 @@ footer{text-align:center;padding:0 15px;color:#9299A3;font-size:9px}
       <p>Transfer the exact amount below to the account details provided.</p>
     </div>
     <section class="payment-card" aria-label="Payment details">
-      <div class="eyebrow">Amount to fund</div>
+      <div class="eyebrow">Amount to transfer</div>
       <div class="amount" id="amount">₦0.00</div>
       <div class="divider"></div>
-      <div class="account-intro" id="accountIntro">
-        <div class="account-symbol"><i class="fa-solid fa-building-columns"></i></div>
-        <h2>Your bank transfer details</h2>
-        <p>Tap below to reveal the account you can use to fund your GentleLogs wallet.</p>
-        <button class="button primary-btn" id="createAccountButton" type="button"><i class="fa-solid fa-plus-circle"></i> Create your virtual account</button>
-        <div class="account-foot"><i class="fa-solid fa-lock"></i> Secure transfer · Details appear only when you request them</div>
-      </div>
-      <div id="accountDetails" class="hidden">
-      <div class="account-banner"><span><i class="fa-solid fa-circle-check"></i> Transfer account ready</span><small>Use the details below</small></div>
       <div class="detail"><span class="detail-label">Bank</span><span class="detail-value">OPay</span></div>
       <div class="detail"><span class="detail-label">Account name</span><span class="detail-value">ALMUSTAPHA ABDULAZEEZ</span></div>
       <div class="detail">
@@ -186,7 +157,6 @@ footer{text-align:center;padding:0 15px;color:#9299A3;font-size:9px}
         <button class="button secondary-btn" id="copyReferenceButton" type="button"><i class="fa-regular fa-copy"></i> Copy Payment Reference</button>
       </section>
       <p class="note">Your payment will be confirmed before your wallet is credited. Please keep your transfer receipt.</p>
-      </div>
     </section>
   </main>
   <footer>GentleLogs · Secure payment process</footer>
@@ -209,19 +179,6 @@ footer{text-align:center;padding:0 15px;color:#9299A3;font-size:9px}
     <div class="spinner" id="checkingSpinner"></div>
     <h2 id="checkingTitle">Checking for your payment…</h2>
     <p id="checkingMessage">Please wait. We are confirming your payment.</p>
-    <div class="confirmation-countdown" id="confirmationCountdown">
-      <div class="countdown-label">Waiting for admin confirmation</div>
-      <div class="countdown-time" id="countdownTime">00:30</div>
-      <div class="countdown-track"><span id="countdownProgress"></span></div>
-    </div>
-    <section class="whatsapp-fallback hidden" id="whatsappFallback" aria-live="polite">
-      <h3>Still waiting for confirmation?</h3>
-      <p>Our admin may be unavailable at the moment. Send your payment receipt on WhatsApp for faster confirmation.</p>
-      <a class="button whatsapp-btn" id="sendReceiptWhatsApp" href="#" target="_blank" rel="noopener noreferrer">
-        <i class="fa-brands fa-whatsapp"></i> Send Receipt on WhatsApp
-      </a>
-      <p class="fallback-note">Please attach your actual bank transfer receipt in the WhatsApp chat. Your wallet will only be credited after admin verification.</p>
-    </section>
     <button class="success-home-btn hidden" id="successHomeButton" type="button">
       <i class="fa-solid fa-house"></i> Back to Home
     </button>
@@ -232,80 +189,20 @@ footer{text-align:center;padding:0 15px;color:#9299A3;font-size:9px}
 "use strict";
 const WHATSAPP_NUMBER="2349131953030";
 const ACCOUNT_NUMBER="6155154087";
-const MIN_AMOUNT=100,MAX_AMOUNT=10000000,WAIT_TIME=15000;
+const MIN_AMOUNT=100,MAX_AMOUNT=10000000,WAIT_TIME=40000;
 let currentUser=null,authReady=false,amount=0,busy=false,fundingReference="";
 let copyTimer=null,accountCopied=false,requestSubmitted=false;
+let paymentWaitStarted=false,paymentWaitElapsed=false;
 const $=id=>document.getElementById(id);
 const statusElement=$("status"),completeButton=$("completeButton");
 const copyAccountButton=$("copyAccountButton"),copyReferenceButton=$("copyReferenceButton");
 const receiptSection=$("receiptSection");
 let paymentRequestUnsubscribe=null;
-let confirmationCountdownInterval=null;
-let confirmationCountdownDeadline=0;
-const CONFIRMATION_WAIT_SECONDS=30;
-
-function stopConfirmationCountdown(){
-  if(confirmationCountdownInterval){clearInterval(confirmationCountdownInterval);confirmationCountdownInterval=null;}
-}
-function hideWhatsAppFallback(){
-  $("whatsappFallback").classList.add("hidden");
-  $("confirmationCountdown").classList.add("hidden");
-}
-function startConfirmationCountdown(reference,requestId){
-  stopConfirmationCountdown();
-  $("whatsappFallback").classList.add("hidden");
-  $("confirmationCountdown").classList.remove("hidden");
-  $("countdownTime").textContent="00:30";
-  $("countdownProgress").style.transform="scaleX(1)";
-  $("checkingMessage").textContent="Your payment is being processed. Please wait while we confirm your transaction. ";
-  const message=[
-    "Hello GentleLogs, I have made a bank transfer and need help with confirmation.",
-    "Payment reference: "+reference,
-    "Amount: "+formatNaira(amount),
-    "Request ID: "+requestId,
-    "I will attach my transfer receipt here."
-  ].join("\\n");
-  $("sendReceiptWhatsApp").href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
-  confirmationCountdownDeadline=Date.now()+CONFIRMATION_WAIT_SECONDS*1000;
-  const updateCountdown=()=>{
-    const remaining=Math.max(0,confirmationCountdownDeadline-Date.now());
-    const seconds=Math.ceil(remaining/1000);
-    $("countdownTime").textContent="00:"+String(seconds).padStart(2,"0");
-    $("countdownProgress").style.transform="scaleX("+Math.max(0,remaining/(CONFIRMATION_WAIT_SECONDS*1000))+")";
-    if(remaining<=0){
-      stopConfirmationCountdown();
-      $("confirmationCountdown").classList.add("hidden");
-      $("whatsappFallback").classList.remove("hidden");
-      $("checkingMessage").textContent="Your payment is still awaiting confirmation.";
-    }
-  };
-  updateCountdown();
-  confirmationCountdownInterval=setInterval(updateCountdown,200);
-}
 
 function formatNaira(value){return "₦"+Number(value).toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});}
 function showStatus(message,type){statusElement.textContent=message;statusElement.className="status "+type;}
 function hideStatus(){statusElement.textContent="";statusElement.className="status hidden";}
-let pageLoaderHidden=false;
-let pageLoaderWatchdog=null;
-function hidePageLoader(){
-  if(pageLoaderHidden)return;
-  pageLoaderHidden=true;
-  if(pageLoaderWatchdog){clearTimeout(pageLoaderWatchdog);pageLoaderWatchdog=null;}
-  const loader=$("pageLoader");
-  if(loader)loader.classList.add("off");
-}
-function startPageLoaderWatchdog(){
-  if(pageLoaderWatchdog)clearTimeout(pageLoaderWatchdog);
-  pageLoaderWatchdog=setTimeout(()=>{
-    if(pageLoaderHidden)return;
-    hidePageLoader();
-    if(!authReady&&!currentUser){
-      showStatus("Payment is taking longer than expected. Check your connection or sign in again.","error");
-      copyAccountButton.disabled=true;
-    }
-  },10000);
-}
+function hidePageLoader(){setTimeout(()=>$("pageLoader").classList.add("off"),250);}
 function validateAmount(){
   const raw=new URLSearchParams(location.search).get("amount");
   if(raw===null||!/^\d+$/.test(raw)){showStatus("The payment amount is missing or invalid. Return to your wallet and try again.","error");$("amount").textContent="Invalid amount";return false;}
@@ -313,39 +210,22 @@ function validateAmount(){
   if(!Number.isSafeInteger(requested)||requested<MIN_AMOUNT||requested>MAX_AMOUNT){showStatus("The payment amount is outside the permitted range. Return to your wallet.","error");$("amount").textContent="Invalid amount";return false;}
   amount=requested;$("amount").textContent=formatNaira(amount);$("confirmAmount").textContent=formatNaira(amount);return true;
 }
-function accountRevealKey(uid){return "gentlePaymentAccountRevealed:"+uid;}
-function copiedAmountKey(uid){return "gentlePaymentCopiedAmount:"+uid;}
-function setCompleteButtonVisible(){if(accountCopied&&authReady&&currentUser&&!requestSubmitted)completeButton.classList.remove("hidden");}
-function revealAccountDetails(){
-  $("accountIntro").classList.add("hidden");
-  $("accountDetails").classList.remove("hidden");
+function setCompleteButtonVisible(){
+  if(paymentWaitElapsed&&authReady&&currentUser&&!requestSubmitted){
+    completeButton.classList.remove("hidden");
+  }
 }
-function restoreAccountReveal(user){
-  try{
-    if(!user)return;
-    if(localStorage.getItem(accountRevealKey(user.uid))==="true")revealAccountDetails();
-    const lastCopiedAmount=localStorage.getItem(copiedAmountKey(user.uid));
-    if(lastCopiedAmount===String(amount)){
-      // A repeat visit for the same amount restarts the short confirmation wait.
-      accountCopied=false;
-      startCopyWait();
-      showStatus("Your account details are ready. Please confirm the amount and complete your transfer.","info");
-    }else{
-      accountCopied=false;
-      completeButton.classList.add("hidden");
-      copyAccountButton.innerHTML='<i class="fa-regular fa-copy"></i> Copy';
-      if(lastCopiedAmount!==null)localStorage.removeItem(copiedAmountKey(user.uid));
-      if(localStorage.getItem(accountRevealKey(user.uid))==="true"){
-        showStatus("Your saved transfer account is ready. Copy the account number again for this new amount.","info");
-      }
-    }
-  }catch(error){console.warn("Could not restore account state:",error);}
-}
-function startCopyWait(){
-  if(copyTimer)clearTimeout(copyTimer);
-  accountCopied=true;completeButton.classList.add("hidden");
-  showStatus("Account number copied. Complete your bank transfer. The payment confirmation button will appear shortly.","info");
-  copyTimer=setTimeout(()=>{setCompleteButtonVisible();if(!requestSubmitted)showStatus("Only continue after you have actually made the transfer.","info");},WAIT_TIME);
+function startPaymentWait(){
+  if(paymentWaitStarted)return;
+  paymentWaitStarted=true;
+  paymentWaitElapsed=false;
+  completeButton.classList.add("hidden");
+  showStatus("Transfer details are ready. You have 40 seconds to complete your bank transfer. You do not need to copy the account number for the timer to run.","info");
+  copyTimer=setTimeout(()=>{
+    paymentWaitElapsed=true;
+    setCompleteButtonVisible();
+    if(!requestSubmitted)showStatus("Only continue after you have actually made the transfer.","info");
+  },WAIT_TIME);
 }
 async function copyText(text){
   if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return;}
@@ -355,14 +235,8 @@ async function copyText(text){
   const copied=document.execCommand("copy");field.remove();if(!copied)throw new Error("Copy failed");
 }
 async function copyAccount(){
-  if($("accountDetails").classList.contains("hidden"))return;
   if(!authReady||!currentUser){showStatus("Checking your sign-in session. Please wait a moment and try again.","info");return;}
-  try{
-    await copyText(ACCOUNT_NUMBER);
-    copyAccountButton.innerHTML='<i class="fa-solid fa-check"></i> Copied';
-    if(currentUser)localStorage.setItem(copiedAmountKey(currentUser.uid),String(amount));
-    startCopyWait();
-  }
+  try{await copyText(ACCOUNT_NUMBER);accountCopied=true;copyAccountButton.innerHTML='<i class="fa-solid fa-check"></i> Copied';showStatus("Account number copied. Complete your bank transfer.","info");}
   catch(error){console.error("Copy account error:",error);showStatus("Copy failed. Please copy this account number manually: "+ACCOUNT_NUMBER,"error");}
 }
 async function copyReference(){
@@ -371,18 +245,11 @@ async function copyReference(){
   catch(error){showStatus("Copy failed. Your payment reference is: "+fundingReference,"error");}
 }
 $("backButton").addEventListener("click",()=>location.href="fund.html");
-$("createAccountButton").addEventListener("click",()=>{
-  revealAccountDetails();
-  if(currentUser){
-    try{localStorage.setItem(accountRevealKey(currentUser.uid),"true");}catch(error){console.warn("Could not save account reveal state:",error);}
-  }
-  showStatus("Your transfer details are ready. Copy the account number to continue.","success");
-});
 copyAccountButton.addEventListener("click",copyAccount);
 copyReferenceButton.addEventListener("click",copyReference);
 completeButton.addEventListener("click",()=>{
   if(!authReady||!currentUser){showStatus("Your sign-in session is not ready. Please wait and try again.","error");return;}
-  if(!accountCopied){showStatus("Please copy the displayed account number first.","error");return;}
+  if(!paymentWaitElapsed){showStatus("Please wait until the 40-second transfer period has finished.","info");return;}
   $("confirmModal").classList.remove("hidden");
 });
 $("successHomeButton").addEventListener("click",()=>{location.href="home.html";});
@@ -391,7 +258,6 @@ $("confirmModal").addEventListener("click",event=>{if(event.target===$("confirmM
 $("yesConfirmButton").addEventListener("click",recordPayment);
 
 function initializePaymentPage(){
-  startPageLoaderWatchdog();
   const valid=validateAmount();
   if(!window.firebaseAuth||typeof window.firebaseAuth.onAuthStateChanged!=="function"||!window.firebaseDB||!window.firebase){
     showStatus("The payment service could not initialize. Refresh the page and try again.","error");
@@ -401,9 +267,9 @@ function initializePaymentPage(){
     window.firebaseAuth.onAuthStateChanged(user=>{
       if(!user){currentUser=null;authReady=false;completeButton.classList.add("hidden");if(valid)showStatus("Your sign-in session is unavailable. Sign in to your account, then return to payment.","error");hidePageLoader();return;}
       currentUser=user;authReady=true;
+      if(valid)startPaymentWait();
       try{localStorage.setItem("gentleLoggedIn","true");localStorage.setItem("gentleCurrentUserId",user.uid);}catch(e){}
-      restoreAccountReveal(user);
-      setCompleteButtonVisible();if(valid&&!accountCopied)hideStatus();hidePageLoader();
+      setCompleteButtonVisible();if(valid)hideStatus();hidePageLoader();
     },error=>{console.error("AUTH STATE ERROR:",error);authReady=false;currentUser=null;showStatus("We could not check your sign-in session. Refresh the page and try again.","error");hidePageLoader();});
   }catch(error){console.error("AUTH INITIALIZATION ERROR:",error);showStatus("Authentication could not be initialized. Please refresh the page.","error");hidePageLoader();}
 }
@@ -416,8 +282,6 @@ function showWaitingScreen(){
   $("checkingMessage").textContent="Please wait. We are confirming your payment.";
 }
 function showApprovedScreen(){
-  stopConfirmationCountdown();
-  hideWhatsAppFallback();
   $("checkingSpinner").classList.add("hidden");
   $("checkingTitle").textContent="Successful!";
   $("checkingMessage").textContent="Your payment has been received and your account has been credited successfully.";
@@ -425,8 +289,6 @@ function showApprovedScreen(){
   $("successHomeButton").classList.remove("hidden");
 }
 function showRejectedScreen(){
-  stopConfirmationCountdown();
-  hideWhatsAppFallback();
   $("checkingSpinner").classList.add("hidden");
   $("checkingTitle").textContent="Payment not approved";
   $("checkingMessage").textContent="We could not confirm this payment. Please contact support if you have already transferred.";
@@ -441,7 +303,7 @@ function watchPaymentApproval(requestRef){
     else if(["rejected","declined","failed"].includes(state))showRejectedScreen();
   },error=>{
     console.error("PAYMENT STATUS LISTENER ERROR:",error);
-    $("checkingMessage").textContent="Your payment is being processed. Please wait while we confirm your transaction. Please keep this page open.";
+    $("checkingMessage").textContent="Your payment request has been sent. We are still waiting for confirmation. Please keep this page open.";
   });
 }
 async function recordPayment(){
@@ -456,8 +318,6 @@ async function recordPayment(){
     const accountName=(submittingUser.displayName&&submittingUser.displayName.trim())||submittingUser.email||"Name not provided";
     await requestRef.set({userId:submittingUser.uid,accountName:accountName,userEmail:submittingUser.email||"",amount:amount,reference:reference,status:"pending",paymentMethod:"moniepoint_manual_transfer",createdAt:window.firebase.firestore.FieldValue.serverTimestamp()});
     requestSubmitted=true;
-    fundingReference=reference;
-    startConfirmationCountdown(reference,requestRef.id);
     completeButton.innerHTML='<i class="fa-solid fa-clock"></i> Awaiting Confirmation';
     completeButton.disabled=true;copyAccountButton.disabled=true;
     if(copyTimer){clearTimeout(copyTimer);copyTimer=null;}
@@ -468,8 +328,6 @@ async function recordPayment(){
       if(!response.ok)console.error("Payment notification failed:",await response.text());
     }catch(notificationError){console.error("Payment notification error:",notificationError);}
   }catch(error){
-    stopConfirmationCountdown();
-    hideWhatsAppFallback();
     console.error("PAYMENT REQUEST ERROR:",error);$("checkingScreen").classList.add("hidden");
     if(error&&error.code==="permission-denied")showStatus("We could not save this payment request. Please contact support.","error");
     else if(error&&error.code==="unavailable")showStatus("The payment service is temporarily unavailable. Check your connection and try again.","error");
@@ -477,10 +335,6 @@ async function recordPayment(){
   }finally{busy=false;$("yesConfirmButton").disabled=false;}
 }
 initializePaymentPage();
-window.addEventListener("pageshow",event=>{
-  // Keep the branded loader on a fresh visit, but skip it when returning via Back.
-  if(event.persisted)hidePageLoader();
-});
 </script>
 </body>
 </html>
