@@ -44,8 +44,18 @@ body{
 }
 button,input{font-family:inherit}
 button,a{-webkit-tap-highlight-color:transparent}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
+button{cursor:pointer;touch-action:manipulation}
+a{color:inherit;text-decoration:none;touch-action:manipulation}
+.fund-wallet-cta,.pay-button,.amount-option,.modal-close{
+  -webkit-appearance:none;
+  appearance:none;
+  touch-action:manipulation;
+  pointer-events:auto;
+  position:relative;
+  z-index:1;
+}
+.fund-wallet-cta{isolation:isolate}
+
 .page{width:100%;max-width:520px;min-height:100vh;margin:auto;background:var(--bg)}
 
 /* LOADING SCREEN */
@@ -693,9 +703,22 @@ function normalizeStatus(status){
   return String(status||"pending").trim().toLowerCase();
 }
 
+let pageLoaderDismissed=false;
+let pageLoaderTimeout=null;
+
 function hidePageLoader(){
-  pageLoader.classList.add("hidden");
+  if(pageLoaderDismissed)return;
+  pageLoaderDismissed=true;
+  if(pageLoaderTimeout){
+    clearTimeout(pageLoaderTimeout);
+    pageLoaderTimeout=null;
+  }
+  if(pageLoader)pageLoader.classList.add("hidden");
 }
+
+// The overlay is only for the initial page boot. It must never block the
+// wallet indefinitely if Firebase/network requests are slow.
+pageLoaderTimeout=setTimeout(hidePageLoader,8000);
 
 /* ACCOUNT NAME
    Do not use the registration email as the account name. */
@@ -725,11 +748,27 @@ document.getElementById("toggleBalance").addEventListener("click",function(){
 /* FUNDING POPUP */
 
 function openFundModal(){
-  if(!authReady||!currentUser)return;
+  if(!authReady||!currentUser){
+    // The page may be visible while Firebase is still restoring the session.
+    // Give the auth callback a moment; never silently swallow the tap.
+    const button=document.getElementById("fundWalletCta");
+    button.disabled=true;
+    button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Checking account...';
+    setTimeout(function(){
+      button.disabled=false;
+      button.innerHTML='<i class="fa-solid fa-plus"></i> Fund Wallet';
+      if(authReady&&currentUser)openFundModal();
+      else if(!currentUser)window.location.href="login.html";
+    },900);
+    return;
+  }
 
+  clearModalMessage();
   modal.classList.add("open");
   modal.setAttribute("aria-hidden","false");
   document.body.style.overflow="hidden";
+  // Focus after the modal is visible (helps mobile keyboard/accessibility).
+  setTimeout(function(){customAmount.focus({preventScroll:true});},80);
 }
 
 function closeFundModal(){
@@ -778,7 +817,8 @@ function updatePayButton(){
 }
 
 document.querySelectorAll(".amount-option").forEach(function(button){
-  button.addEventListener("click",function(){
+  button.addEventListener("click",function(event){
+    event.preventDefault();
     customAmount.value=button.dataset.amount;
 
     document.querySelectorAll(".amount-option").forEach(function(item){
@@ -872,13 +912,14 @@ if(typeof firebaseAuth==="undefined"||typeof firebaseDB==="undefined"){
 
     updateAccountName(user);
 
-    await Promise.allSettled([
+    // Authentication is enough to unlock the page. Load wallet panels in the
+    // background so a slow Firestore query cannot leave the loader over buttons.
+    hidePageLoader();
+    Promise.allSettled([
       loadWallet(),
       loadRecentDeposits(),
       loadOrderCount()
     ]);
-
-    hidePageLoader();
   });
 }
 
@@ -1087,7 +1128,10 @@ function renderDeposits(records){
 
 /* REFRESH WHEN RETURNING TO PAGE */
 
-window.addEventListener("pageshow",function(){
+window.addEventListener("pageshow",function(event){
+  // BFCache restores the previous page exactly as it was. Never put the
+  // initial loading overlay back on top when the customer taps Back.
+  if(event.persisted)hidePageLoader();
   if(currentUser){
     loadWallet();
     loadRecentDeposits();
