@@ -367,7 +367,10 @@ main{padding:14px 12px 20px}
   position:fixed;inset:0;z-index:200;
   display:none;align-items:center;justify-content:center;
   padding:12px;background:rgba(0,0,0,.78);
+  pointer-events:auto;touch-action:manipulation;
 }
+.fund-modal-panel{pointer-events:auto;touch-action:pan-y}
+.fund-wallet-cta{cursor:pointer;pointer-events:auto;-webkit-user-select:none;user-select:none}
 .fund-modal.open{display:flex}
 .fund-modal-panel{
   width:100%;max-width:390px;
@@ -748,27 +751,23 @@ document.getElementById("toggleBalance").addEventListener("click",function(){
 /* FUNDING POPUP */
 
 function openFundModal(){
-  if(!authReady||!currentUser){
-    // The page may be visible while Firebase is still restoring the session.
-    // Give the auth callback a moment; never silently swallow the tap.
-    const button=document.getElementById("fundWalletCta");
-    button.disabled=true;
-    button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Checking account...';
-    setTimeout(function(){
-      button.disabled=false;
-      button.innerHTML='<i class="fa-solid fa-plus"></i> Fund Wallet';
-      if(authReady&&currentUser)openFundModal();
-      else if(!currentUser)window.location.href="login.html";
-    },900);
-    return;
-  }
-
+  /* Open the popup immediately on tap, including while Android is still
+     restoring Firebase authentication. Authentication is checked at Pay. */
   clearModalMessage();
   modal.classList.add("open");
   modal.setAttribute("aria-hidden","false");
   document.body.style.overflow="hidden";
-  // Focus after the modal is visible (helps mobile keyboard/accessibility).
-  setTimeout(function(){customAmount.focus({preventScroll:true});},80);
+
+  /* Avoid forcing the Android keyboard open as soon as the popup appears. */
+  if(window.matchMedia && window.matchMedia("(min-width: 700px)").matches){
+    setTimeout(function(){
+      try{customAmount.focus({preventScroll:true});}catch(error){}
+    },120);
+  }
+
+  if(!authReady || !currentUser){
+    showModalMessage("Your account is still loading. Please wait a moment before continuing.","error");
+  }
 }
 
 function closeFundModal(){
