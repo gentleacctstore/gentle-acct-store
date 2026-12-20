@@ -110,6 +110,9 @@ footer{text-align:center;padding:0 15px;color:#9299A3;font-size:9px}
 }
 .success-home-btn:active{transform:scale(.985)}
 .checking-box.payment-rejected h2{color:#FCA5A5}
+.checking-fallback-note{margin-top:18px!important;color:#D6DCE6!important;font-size:12px!important;line-height:1.7!important}
+.checking-whatsapp-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;margin-top:13px;padding:12px 15px;border-radius:12px;background:#168B55;color:#fff;text-decoration:none;font-size:12px;font-weight:700;box-shadow:0 8px 22px rgba(22,139,85,.24)}
+.checking-whatsapp-btn:active{transform:scale(.985)}
 @media(max-width:360px){main{padding:15px 10px 20px}.payment-card{padding:13px}.amount{font-size:26px}.account-number{font-size:12px}.copy-btn{padding:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
@@ -179,6 +182,10 @@ footer{text-align:center;padding:0 15px;color:#9299A3;font-size:9px}
     <div class="spinner" id="checkingSpinner"></div>
     <h2 id="checkingTitle">Checking for your payment…</h2>
     <p id="checkingMessage">Please wait. We are confirming your payment.</p>
+    <div id="whatsappFallbackWrap" class="hidden">
+      <p class="checking-fallback-note">Payment not confirmed yet? Send your transfer receipt on WhatsApp for faster confirmation.</p>
+      <a id="checkingWhatsappButton" class="checking-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Send Receipt on WhatsApp</a>
+    </div>
     <button class="success-home-btn hidden" id="successHomeButton" type="button">
       <i class="fa-solid fa-house"></i> Back to Home
     </button>
@@ -189,10 +196,10 @@ footer{text-align:center;padding:0 15px;color:#9299A3;font-size:9px}
 "use strict";
 const WHATSAPP_NUMBER="2349131953030";
 const ACCOUNT_NUMBER="6155154087";
-const MIN_AMOUNT=100,MAX_AMOUNT=10000000,WAIT_TIME=40000;
+const MIN_AMOUNT=100,MAX_AMOUNT=10000000,WAIT_TIME=35000;
 let currentUser=null,authReady=false,amount=0,busy=false,fundingReference="";
 let copyTimer=null,accountCopied=false,requestSubmitted=false;
-let paymentWaitStarted=false,paymentWaitElapsed=false;
+let paymentWaitStarted=false,paymentWaitElapsed=false,checkingFallbackTimer=null,checkingWaitStartedAt=0;
 const $=id=>document.getElementById(id);
 const statusElement=$("status"),completeButton=$("completeButton");
 const copyAccountButton=$("copyAccountButton"),copyReferenceButton=$("copyReferenceButton");
@@ -220,7 +227,7 @@ function startPaymentWait(){
   paymentWaitStarted=true;
   paymentWaitElapsed=false;
   completeButton.classList.add("hidden");
-  showStatus("Transfer details are ready. You have 40 seconds to complete your bank transfer. You do not need to copy the account number for the timer to run.","info");
+  showStatus("Transfer details are ready. You have 35 seconds to complete your bank transfer. You do not need to copy the account number for the timer to run.","info");
   copyTimer=setTimeout(()=>{
     paymentWaitElapsed=true;
     setCompleteButtonVisible();
@@ -249,7 +256,7 @@ copyAccountButton.addEventListener("click",copyAccount);
 copyReferenceButton.addEventListener("click",copyReference);
 completeButton.addEventListener("click",()=>{
   if(!authReady||!currentUser){showStatus("Your sign-in session is not ready. Please wait and try again.","error");return;}
-  if(!paymentWaitElapsed){showStatus("Please wait until the 40-second transfer period has finished.","info");return;}
+  if(!paymentWaitElapsed){showStatus("Please wait until the 35-second transfer period has finished.","info");return;}
   $("confirmModal").classList.remove("hidden");
 });
 $("successHomeButton").addEventListener("click",()=>{location.href="home.html";});
@@ -280,8 +287,24 @@ function showWaitingScreen(){
   $("checkingSpinner").classList.remove("hidden");
   $("checkingTitle").textContent="Checking for your payment…";
   $("checkingMessage").textContent="Please wait. We are confirming your payment.";
+  $("whatsappFallbackWrap").classList.add("hidden");
+  if(checkingFallbackTimer)clearTimeout(checkingFallbackTimer);
+  checkingWaitStartedAt=Date.now();
+  scheduleCheckingFallback();
+}
+function scheduleCheckingFallback(){
+  if(checkingFallbackTimer)clearTimeout(checkingFallbackTimer);
+  const remaining=Math.max(0,40000-(Date.now()-checkingWaitStartedAt));
+  checkingFallbackTimer=setTimeout(()=>{
+    if(requestSubmitted){
+      $("checkingMessage").textContent="Payment not confirmed yet? Send your transfer receipt on WhatsApp for faster confirmation.";
+      $("whatsappFallbackWrap").classList.remove("hidden");
+    }
+  },remaining);
 }
 function showApprovedScreen(){
+  if(checkingFallbackTimer){clearTimeout(checkingFallbackTimer);checkingFallbackTimer=null;}
+  $("whatsappFallbackWrap").classList.add("hidden");
   $("checkingSpinner").classList.add("hidden");
   $("checkingTitle").textContent="Successful!";
   $("checkingMessage").textContent="Your payment has been received and your account has been credited successfully.";
@@ -289,6 +312,8 @@ function showApprovedScreen(){
   $("successHomeButton").classList.remove("hidden");
 }
 function showRejectedScreen(){
+  if(checkingFallbackTimer){clearTimeout(checkingFallbackTimer);checkingFallbackTimer=null;}
+  $("whatsappFallbackWrap").classList.add("hidden");
   $("checkingSpinner").classList.add("hidden");
   $("checkingTitle").textContent="Payment not approved";
   $("checkingMessage").textContent="We could not confirm this payment. Please contact support if you have already transferred.";
@@ -319,6 +344,7 @@ async function recordPayment(){
     await requestRef.set({userId:submittingUser.uid,accountName:accountName,userEmail:submittingUser.email||"",amount:amount,reference:reference,status:"pending",paymentMethod:"moniepoint_manual_transfer",createdAt:window.firebase.firestore.FieldValue.serverTimestamp()});
     requestSubmitted=true;
     fundingReference=reference;
+    scheduleCheckingFallback();
     const receiptMessage=[
       "Hello GentleLogs, I have made a bank transfer and need help with confirmation.",
       "Payment reference: "+reference,
@@ -328,6 +354,7 @@ async function recordPayment(){
       "I will attach my transfer receipt here."
     ].join("\n");
     $("whatsappButton").href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(receiptMessage);
+    $("checkingWhatsappButton").href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(receiptMessage);
     receiptSection.classList.remove("hidden");
     completeButton.innerHTML='<i class="fa-solid fa-clock"></i> Awaiting Confirmation';
     completeButton.disabled=true;copyAccountButton.disabled=true;
@@ -339,7 +366,9 @@ async function recordPayment(){
       if(!response.ok)console.error("Payment notification failed:",await response.text());
     }catch(notificationError){console.error("Payment notification error:",notificationError);}
   }catch(error){
-    console.error("PAYMENT REQUEST ERROR:",error);$("checkingScreen").classList.add("hidden");
+    console.error("PAYMENT REQUEST ERROR:",error);
+    if(checkingFallbackTimer){clearTimeout(checkingFallbackTimer);checkingFallbackTimer=null;}
+    $("checkingScreen").classList.add("hidden");
     if(error&&error.code==="permission-denied")showStatus("We could not save this payment request. Please contact support.","error");
     else if(error&&error.code==="unavailable")showStatus("The payment service is temporarily unavailable. Check your connection and try again.","error");
     else showStatus("We could not save your payment request. Please check your connection and try again.","error");
