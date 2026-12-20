@@ -61,6 +61,43 @@
 .sheet-summary{margin:17px 0 13px;padding:13px;border:1px solid #f2d8c8;border-radius:13px;background:rgba(255,255,255,.8)}.sheet-summary-row{display:flex;justify-content:space-between;gap:12px;font-size:10px;padding:5px 0}.sheet-summary-row span{color:#796B63}.sheet-summary-row strong{text-align:right}.sheet-total{border-top:1px solid #f3e4da;margin-top:7px;padding-top:12px;display:flex;justify-content:space-between;align-items:center}.sheet-total span{font-size:10px;color:#796B63}.sheet-total strong{font-size:22px;color:#D9682D;letter-spacing:-.6px}
 .sheet-confirm{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(105deg,#C96532,#E87535);color:#fff;font:700 12px 'Space Grotesk',sans-serif;box-shadow:0 8px 20px rgba(217,104,45,.23);cursor:pointer}.sheet-confirm:active{transform:scale(.985)}.sheet-safe{display:flex;justify-content:center;align-items:center;gap:6px;margin:11px 0 0;color:#928178;font-size:8px}.sheet-safe i{width:6px;height:6px;border-radius:50%;background:#2a9a61;box-shadow:0 0 8px rgba(42,154,97,.45)}
 @media(prefers-reduced-motion:reduce){.service-card.open:before,.service-buy:after,.purchase-sheet:before{animation:none}.purchase-layer,.purchase-sheet,.duration-option{transition:none}}
+
+/* Premium OneState visual refresh */
+body{background:radial-gradient(ellipse at 85% 8%,rgba(232,117,53,.22),transparent 32%),radial-gradient(ellipse at 8% 52%,rgba(255,145,75,.10),transparent 30%),#fff8f2}
+.topbar{background:rgba(255,250,246,.76);backdrop-filter:blur(14px);position:sticky;top:0;z-index:8}
+.intro{padding-top:22px}
+.intro h1{font-size:30px;letter-spacing:-1.1px}
+.onestate-banner{border-radius:20px;box-shadow:0 14px 34px rgba(80,42,22,.18);transform:translateZ(0);transition:transform .35s,box-shadow .35s}
+.onestate-banner:active{transform:scale(.985)}
+.section-head{margin-top:24px;margin-bottom:14px}
+.section-head h2{font-size:17px;letter-spacing:-.4px}
+.section-head small{padding:6px 9px;border-radius:30px;background:#fff0e6;color:#c65c28;font-weight:800}
+.service-list{gap:13px}
+.service-card{position:relative;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:linear-gradient(135deg,#211d1b 0%,#30231d 58%,#4a2b1d 100%);color:#fff;overflow:hidden;box-shadow:0 12px 25px rgba(50,30,20,.13);transition:transform .28s,border-color .28s,box-shadow .28s}
+.service-card:before{content:"";position:absolute;inset:0 auto 0 -45%;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);transform:skewX(-22deg);animation:serviceSweep 6s ease-in-out infinite;pointer-events:none}
+.service-card:after{content:"";position:absolute;width:130px;height:130px;right:-58px;top:-67px;border:1px solid rgba(255,143,78,.25);border-radius:50%;box-shadow:0 0 0 15px rgba(232,117,53,.045),0 0 30px rgba(232,117,53,.10);pointer-events:none}
+@keyframes serviceSweep{0%,35%{left:-50%}75%,100%{left:125%}}
+.service-card.open{border-color:#ed8a50;box-shadow:0 16px 34px rgba(116,57,25,.2),0 0 0 2px rgba(232,117,53,.10);transform:translateY(-2px)}
+.service-toggle{position:relative;z-index:1;padding:19px 17px;min-height:83px}
+.service-toggle strong{font-size:15px;letter-spacing:-.3px;color:#fff}
+.service-toggle small{font-size:10px;color:#c9b8ad}
+.service-toggle b{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:rgba(232,117,53,.17);border:1px solid rgba(255,161,105,.35);color:#ff9a5c;font-size:21px;transition:transform .25s,background .25s}
+.service-card.open .service-toggle b{transform:rotate(180deg);background:#e87535;color:#fff}
+.service-detail{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.12);padding:4px 17px 17px;background:linear-gradient(180deg,rgba(255,255,255,.035),transparent)}
+.service-description{font-size:11px;color:#e2d3c9;line-height:1.7;margin:13px 0}
+.feature-copy{font-size:10px;color:#f1e7df;line-height:1.75}
+.duration-row{gap:10px;margin-top:16px}
+.duration-option{position:relative;padding:13px 12px;border:1px solid rgba(255,255,255,.17);border-radius:13px;background:rgba(255,255,255,.055);color:#fff;transition:.22s}
+.duration-option strong{font-size:12px;color:#fff}
+.duration-option small{font-size:10px;color:#e4b99e}
+.duration-option.selected{border-color:#f18b4d;background:linear-gradient(135deg,rgba(232,117,53,.28),rgba(232,117,53,.10));box-shadow:0 0 0 1px rgba(232,117,53,.25),0 5px 18px rgba(232,117,53,.12)}
+.duration-option.selected:after{content:"✓";position:absolute;right:9px;top:7px;color:#ffae7c;font-size:10px;font-weight:900}
+.service-buy{margin-top:14px;padding:14px;border-radius:13px;background:linear-gradient(100deg,#d9652d,#f18a43);box-shadow:0 8px 20px rgba(232,117,53,.22);font-size:12px;letter-spacing:.1px;transition:transform .2s,filter .2s}
+.service-buy:active{transform:scale(.98);filter:brightness(1.08)}
+.empty{border-radius:18px;box-shadow:0 10px 25px rgba(80,42,22,.06)}
+.detail{border-radius:19px}
+@media(min-width:560px){.service-list{grid-template-columns:1fr 1fr;align-items:start}.service-card{margin:0}}
+@media(prefers-reduced-motion:reduce){.service-card:before{animation:none}}
 </style></head><body><div class="wrap"><header class="topbar"><a class="brand" href="home.html">Gentle<span>Logs</span></a><a class="back" href="game-hacks.html"><b>‹</b> All games</a></header><main><img class="onestate-banner" src="onestate-banner.png" alt="OneState roleplay gaming banner"><div class="section-head" style="margin-top:25px"><h2>Services</h2><small>ONESTATE</small></div><section id="gameServices" aria-label="Game services"><div class="empty"><div class="empty-mark">G</div><h2>Loading services...</h2><p>Preparing the OneState catalogue.</p></div></section><div class="purchase-layer" id="purchaseLayer" aria-hidden="true"><section class="purchase-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="sheet-grab"></div><div class="sheet-head"><div><div class="sheet-kicker">GENTLELOGS SECURE CHECKOUT</div><h2 class="sheet-title" id="sheetTitle">Review your order</h2><p class="sheet-sub">One last look before payment.</p></div><button class="sheet-close" id="closePurchase" type="button" aria-label="Close">×</button></div><div class="sheet-summary"><div class="sheet-summary-row"><span>Game</span><strong>OneState</strong></div><div class="sheet-summary-row"><span>Service</span><strong id="sheetService">—</strong></div><div class="sheet-summary-row"><span>Duration</span><strong id="sheetDuration">—</strong></div><div class="sheet-total"><span>Total</span><strong id="sheetPrice">₦0</strong></div></div><button class="sheet-confirm" id="confirmPurchase" type="button">Continue to payment <span aria-hidden="true">↗</span></button><p class="sheet-safe"><i></i> Secure checkout · Your selected price is carried forward</p></section></div></main></div><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="firebase.js"></script><script>
 (()=>{
  const GAME_KEY='onestate',GAME_LABEL='OneState';
