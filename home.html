@@ -1184,24 +1184,43 @@ body:before{
   .wordmark span,.page-heading .eyebrow:before{animation:none!important}
 }
 
+
+/* Screenshot-matched GentleLogs loader */
+#gentleHomeLoader{
+  position:fixed!important;inset:0!important;width:100vw;height:100vh;height:100dvh;
+  z-index:99999!important;background:#0B0F1D!important;color:#fff!important;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .25s ease,visibility .25s ease;
+}
+#gentleHomeLoader.is-visible{opacity:1;visibility:visible;pointer-events:auto}
+.gl-shot-logo{
+  width:116px;height:116px;border-radius:20px;display:grid;place-items:center;
+  background:#050505;color:#E87535;font:700 66px/1 "Space Grotesk",sans-serif;
+  letter-spacing:-4px;margin-bottom:42px;
+}
+.gl-shot-wordmark{color:#fff;font:700 38px/1.15 "Space Grotesk",sans-serif;letter-spacing:-1.8px;text-align:center}
+#gentleHomeLoader .gentle-home-loader-message{
+  margin-top:22px;color:#AAB0BF;font:400 22px/1.35 "Space Grotesk",sans-serif;text-align:center
+}
+#gentleHomeLoader .gentle-home-loader-line{
+  width:min(310px,78vw);height:8px;margin-top:48px;border-radius:30px;background:#293044;overflow:hidden
+}
+#gentleHomeLoader .gentle-home-loader-progress{
+  width:34%;height:100%;border-radius:30px;background:#E87535;
+  animation:gentleHomeLoaderMove 1.25s ease-in-out infinite;box-shadow:none
+}
+@media(prefers-reduced-motion:reduce){#gentleHomeLoader .gentle-home-loader-progress{animation:none;width:100%}}
 </style>
 </head>
 
 <body>
 
-<div id="gentleHomeLoader" role="status" aria-live="polite" aria-label="Loading Gentle acct store">
-  <div class="gl-loader-scene">
-    <div class="gl-loader-aura gl-loader-aura-a"></div>
-    <div class="gl-loader-aura gl-loader-aura-b"></div>
-    <div class="gl-loader-ring gl-loader-ring-a"></div>
-    <div class="gl-loader-ring gl-loader-ring-b"></div>
-    <div class="gl-loader-core"><i class="fa-solid fa-bolt"></i><span></span></div>
-  </div>
-  <div class="gl-loader-wordmark">Gentle<span>Logs</span></div>
-  <div class="gl-loader-caption">YOUR DIGITAL WORLD, SIMPLIFIED</div>
+<div id="gentleHomeLoader" role="status" aria-live="polite" aria-label="Loading GentleLogs">
+  <div class="gl-shot-logo">G</div>
+  <div class="gl-shot-wordmark">GentleLogs</div>
+  <div class="gentle-home-loader-message" id="gentleHomeLoaderMessage">Preparing your wallet...</div>
   <div class="gentle-home-loader-line"><div class="gentle-home-loader-progress"></div></div>
-  <div class="gentle-home-loader-message" id="gentleHomeLoaderMessage">Preparing your experience...</div>
-  <div class="gl-loader-foot"><i></i> SECURE CONNECTION <b>•</b> FAST EXPERIENCE</div>
 </div>
 
 <div class="shell">
@@ -1591,9 +1610,20 @@ let rate=null;
 let currency="NGN";
 let balanceVisible=true;
 let toastTimer=null;
+let homeLoaderTimer=null;
 
+/* Always clear the overlay when Home is shown or restored. */
+function hideHomeLoader(){
+  const loader=$("gentleHomeLoader");
+  if(loader)loader.classList.remove("is-visible");
+  if(homeLoaderTimer){clearTimeout(homeLoaderTimer);homeLoaderTimer=null;}
+}
+window.addEventListener("pageshow",hideHomeLoader);
+window.addEventListener("pagehide",()=>{
+  if(homeLoaderTimer){clearTimeout(homeLoaderTimer);homeLoaderTimer=null;}
+});
 
-/* Branded transition for Home navigation links, including every Orders shortcut. */
+/* Branded transition for internal navigation, with a safety timeout for slow Android browsers. */
 document.addEventListener("click",event=>{
   const link=event.target.closest('a[href]');
   if(!link)return;
@@ -1609,9 +1639,12 @@ document.addEventListener("click",event=>{
       ?"Opening your orders..."
       :href.startsWith("dashboard.html") || /^(usa-numbers|world-numbers|boosting|data|telegram)\.html/.test(href)
         ?"Opening the marketplace..."
-        :"Opening Gentle acct store...";
+        :"Opening GentleLogs...";
   }
+  if(homeLoaderTimer)clearTimeout(homeLoaderTimer);
   loader.classList.add("is-visible");
+  /* Never leave a slow or interrupted navigation covered indefinitely. */
+  homeLoaderTimer=setTimeout(hideHomeLoader,4500);
 });
 
 const toast=message=>{
