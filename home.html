@@ -1326,6 +1326,12 @@ body:before{
       <strong>Buy Logs</strong>
     </a>
 
+    <!-- Game Hacks: a separate section within GentleLogs -->
+    <a class="service game-hacks-home-tile" href="game-hacks.html">
+      <span class="service-icon"><i class="fa-solid fa-gamepad"></i></span>
+      <strong>Game Hacks</strong>
+    </a>
+
     <a class="service coming-soon-item"
        href="#"
        data-coming-soon="USA Numbers"
@@ -1637,7 +1643,7 @@ document.addEventListener("click",event=>{
   if(message){
     message.textContent=href.startsWith("orders.html")
       ?"Opening your orders..."
-      :href.startsWith("dashboard.html") || /^(usa-numbers|world-numbers|boosting|data|telegram)\.html/.test(href)
+      :href.startsWith("dashboard.html") || href.startsWith("game-hacks.html") || /^(usa-numbers|world-numbers|boosting|data|telegram)\.html/.test(href)
         ?"Opening the marketplace..."
         :"Opening GentleLogs...";
   }

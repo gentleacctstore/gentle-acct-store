@@ -1568,10 +1568,25 @@ function showSignupWelcome(user, profile, referralFailed) {
   const message = $("glSignupMessage");
 
   if (title) title.textContent = "Welcome, " + firstName + "!";
+  const requestedRedirect = new URLSearchParams(window.location.search).get("redirect") || "";
+  // Only allow this known internal destination; never trust arbitrary redirect URLs.
+  const destination = requestedRedirect === "game-hacks.html"
+    ? "game-hacks.html"
+    : "home.html";
+
   if (message) {
     message.textContent = referralFailed
       ? "Your account is ready. We're finishing one small referral detail."
-      : "Your GentleLogs account is ready. Your digital marketplace awaits.";
+      : destination === "game-hacks.html"
+        ? "Your account is ready. Opening Game Hacks..."
+        : "Your GentleLogs account is ready. Your digital marketplace awaits.";
+  }
+
+  const transitionSmall = overlay && overlay.querySelector(".gl-signup-success small");
+  if (transitionSmall) {
+    transitionSmall.textContent = destination === "game-hacks.html"
+      ? "Preparing Game Hacks..."
+      : "Preparing your dashboard...";
   }
 
   if (overlay) {
@@ -1580,7 +1595,7 @@ function showSignupWelcome(user, profile, referralFailed) {
   }
 
   setTimeout(() => {
-    window.location.replace("home.html");
+    window.location.replace(destination);
   }, referralFailed ? 2600 : 2200);
 }
 

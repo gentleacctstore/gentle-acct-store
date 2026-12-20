@@ -1,0 +1,1274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090914">
+<meta name="description" content="Explore gaming products, top-ups, gift cards and subscriptions at GentleGames.">
+<title>GentleGames | Gaming Store</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+  --bg:#090914;
+  --panel:#11111f;
+  --panel2:#171729;
+  --purple:#9065ff;
+  --purple2:#6e45dc;
+  --teal:#22d9c5;
+  --white:#f7f7ff;
+  --muted:#9292aa;
+  --line:rgba(255,255,255,.08);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse at 15% 0%,rgba(117,70,255,.12),transparent 35%),
+    radial-gradient(ellipse at 95% 35%,rgba(34,217,197,.06),transparent 30%),
+    var(--bg);
+  color:var(--white);
+  font-family:"Space Grotesk",sans-serif;
+  min-height:100vh;
+  padding-bottom:90px;
+  -webkit-font-smoothing:antialiased;
+}
+
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+.page{
+  width:100%;
+  max-width:1100px;
+  margin:auto;
+}
+
+/* HEADER */
+
+.header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  padding:13px 22px;
+  background:rgba(9,9,20,.88);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(20px);
+}
+
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:-.7px;
+}
+
+.brand-icon{
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:linear-gradient(140deg,var(--purple),#4930a7);
+  box-shadow:0 5px 22px #9065ff44;
+  font-size:17px;
+}
+
+.brand span{color:var(--teal)}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.header-btn{
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel);
+  color:white;
+}
+
+.home-btn{
+  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--panel);
+  color:#d9d7ec;
+  font-size:11px;
+  font-weight:700;
+}
+
+/* MAIN */
+
+main{padding:22px}
+
+/* HERO */
+
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:330px;
+  display:flex;
+  align-items:center;
+  padding:34px;
+  border:1px solid rgba(144,101,255,.23);
+  border-radius:25px;
+  background:
+    radial-gradient(circle at 78% 50%,rgba(125,73,255,.35),transparent 35%),
+    linear-gradient(115deg,#171329 0%,#17162e 48%,#102b31 100%);
+  box-shadow:0 20px 65px rgba(0,0,0,.28);
+}
+
+.hero:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:330px;
+  height:330px;
+  right:-70px;
+  top:-110px;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:50%;
+  box-shadow:
+    0 0 0 25px rgba(255,255,255,.025),
+    0 0 0 55px rgba(255,255,255,.018);
+}
+
+.hero:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:240px;
+  height:240px;
+  right:80px;
+  bottom:-190px;
+  border-radius:50%;
+  background:var(--teal);
+  filter:blur(100px);
+  opacity:.15;
+}
+
+.hero-copy{
+  position:relative;
+  z-index:2;
+  max-width:540px;
+}
+
+.hero-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 11px;
+  border:1px solid rgba(34,217,197,.25);
+  border-radius:30px;
+  background:rgba(34,217,197,.07);
+  color:var(--teal);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+
+.hero-tag i{font-size:8px}
+
+.hero h1{
+  margin-top:19px;
+  font-size:clamp(35px,6vw,58px);
+  line-height:1.02;
+  letter-spacing:-2.5px;
+  font-weight:700;
+}
+
+.hero h1 span{
+  display:block;
+  color:var(--teal);
+  text-shadow:0 0 30px rgba(34,217,197,.2);
+}
+
+.hero p{
+  max-width:410px;
+  margin-top:15px;
+  color:#aaa9c2;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.hero-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:11px;
+  margin-top:23px;
+}
+
+.primary-btn{
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:0 18px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(110deg,var(--purple),var(--purple2));
+  color:white;
+  font-size:11px;
+  font-weight:700;
+  box-shadow:0 8px 24px #8056ef38;
+}
+
+.secondary-btn{
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:0 16px;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:12px;
+  background:rgba(255,255,255,.045);
+  color:#e4e1f4;
+  font-size:11px;
+  font-weight:700;
+}
+
+.hero-art{
+  position:absolute;
+  right:7%;
+  top:50%;
+  transform:translateY(-50%);
+  width:235px;
+  height:235px;
+  display:grid;
+  place-items:center;
+}
+
+.hero-art-ring{
+  position:absolute;
+  inset:0;
+  border:1px solid rgba(144,101,255,.3);
+  border-radius:50%;
+  box-shadow:0 0 50px rgba(144,101,255,.10);
+  animation:spin 25s linear infinite;
+}
+
+.hero-art-ring:before{
+  content:"";
+  position:absolute;
+  top:22px;
+  left:30px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--teal);
+  box-shadow:0 0 18px var(--teal);
+}
+
+.hero-controller{
+  width:145px;
+  height:145px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(255,255,255,.17);
+  border-radius:38px;
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.025));
+  box-shadow:0 25px 60px #0005,inset 0 1px rgba(255,255,255,.15);
+  backdrop-filter:blur(15px);
+  transform:rotate(-12deg);
+  animation:float 4s ease-in-out infinite;
+}
+
+.hero-controller i{
+  color:white;
+  font-size:75px;
+  filter:drop-shadow(0 7px 20px #9065ff80);
+}
+
+/* PROMO STRIP */
+
+.promo-strip{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-top:18px;
+  padding:14px 17px;
+  border:1px solid rgba(34,217,197,.13);
+  border-radius:15px;
+  background:linear-gradient(100deg,rgba(34,217,197,.08),rgba(144,101,255,.08));
+}
+
+.promo-icon{
+  width:38px;
+  height:38px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:rgba(34,217,197,.12);
+  color:var(--teal);
+}
+
+.promo-copy{flex:1;min-width:0}
+.promo-copy strong{font-size:11px}
+.promo-copy p{
+  margin-top:3px;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.5;
+}
+
+.promo-arrow{color:var(--teal);font-size:13px}
+
+/* SECTION */
+
+.section{margin-top:34px}
+
+.section-heading{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:15px;
+}
+
+.section-heading h2{
+  font-size:19px;
+  letter-spacing:-.6px;
+}
+
+.section-heading p{
+  margin-top:4px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.view-all{
+  color:var(--teal);
+  font-size:10px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+/* CATEGORIES */
+
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+
+.category-card{
+  position:relative;
+  overflow:hidden;
+  min-height:116px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:linear-gradient(145deg,#171729,#10101d);
+  transition:.25s;
+}
+
+.category-card:after{
+  content:"";
+  position:absolute;
+  width:90px;
+  height:90px;
+  right:-38px;
+  bottom:-45px;
+  border-radius:50%;
+  background:var(--glow);
+  filter:blur(22px);
+  opacity:.45;
+}
+
+.category-card:active{transform:scale(.97)}
+.category-card:hover{border-color:rgba(144,101,255,.5)}
+
+.category-icon{
+  position:relative;
+  z-index:1;
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:var(--iconbg);
+  color:var(--iconcolor);
+  font-size:16px;
+}
+
+.category-card strong{
+  position:relative;
+  z-index:1;
+  margin-top:15px;
+  font-size:11px;
+}
+
+/* FEATURED */
+
+.featured-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+}
+
+.game-card{
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:var(--panel);
+  transition:transform .25s,border-color .25s;
+}
+
+.game-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(144,101,255,.4);
+}
+
+.game-art{
+  position:relative;
+  overflow:hidden;
+  height:145px;
+  display:grid;
+  place-items:center;
+  background:var(--artbg);
+}
+
+.game-art:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(0,0,0,.35),transparent 65%);
+}
+
+.game-art i{
+  position:relative;
+  z-index:1;
+  font-size:49px;
+  color:var(--artcolor);
+  filter:drop-shadow(0 8px 20px #0007);
+  transition:transform .3s;
+}
+
+.game-card:hover .game-art i{transform:scale(1.12)}
+
+.game-label{
+  position:absolute;
+  z-index:2;
+  top:10px;
+  left:10px;
+  padding:5px 8px;
+  border-radius:7px;
+  background:rgba(9,9,20,.75);
+  color:white;
+  font-size:8px;
+  font-weight:700;
+}
+
+.game-info{padding:13px}
+
+.game-info h3{
+  font-size:12px;
+  font-weight:700;
+}
+
+.game-info p{
+  margin-top:5px;
+  color:var(--muted);
+  font-size:9px;
+}
+
+.game-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:7px;
+  margin-top:13px;
+}
+
+.game-bottom span{
+  color:var(--teal);
+  font-size:9px;
+  font-weight:700;
+}
+
+.game-bottom button{
+  width:29px;
+  height:29px;
+  border:1px solid rgba(144,101,255,.3);
+  border-radius:9px;
+  background:rgba(144,101,255,.12);
+  color:#b99aff;
+}
+
+/* PRODUCTS */
+
+.product-tools{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:15px;
+}
+
+.search-box{
+  height:45px;
+  flex:1;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 13px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel);
+}
+
+.search-box i{color:var(--muted);font-size:13px}
+
+.search-box input{
+  width:100%;
+  height:100%;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:white;
+  font-size:12px;
+}
+
+.search-box input::placeholder{color:#74748d}
+
+.filter-btn{
+  height:45px;
+  padding:0 13px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel);
+  color:#c5c3d9;
+  font-size:10px;
+  font-weight:700;
+}
+
+.filter-row{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  margin-bottom:15px;
+  scrollbar-width:none;
+}
+
+.filter-row::-webkit-scrollbar{display:none}
+
+.filter-chip{
+  flex:none;
+  padding:8px 13px;
+  border:1px solid var(--line);
+  border-radius:30px;
+  background:var(--panel);
+  color:var(--muted);
+  font-size:9px;
+  font-weight:700;
+}
+
+.filter-chip.active{
+  border-color:var(--purple);
+  background:rgba(144,101,255,.17);
+  color:#c7b3ff;
+}
+
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+}
+
+.product-card{
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:linear-gradient(145deg,#151526,#10101c);
+}
+
+.product-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.product-icon{
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:rgba(144,101,255,.13);
+  color:#b69aff;
+  font-size:18px;
+}
+
+.product-tag{
+  padding:5px 7px;
+  border-radius:7px;
+  background:rgba(34,217,197,.09);
+  color:var(--teal);
+  font-size:8px;
+  font-weight:700;
+}
+
+.product-card h3{
+  margin-top:15px;
+  font-size:12px;
+}
+
+.product-card p{
+  margin-top:5px;
+  color:var(--muted);
+  font-size:9px;
+  line-height:1.6;
+}
+
+.product-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:7px;
+  margin-top:16px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+
+.product-footer span{
+  color:#d7d4e8;
+  font-size:10px;
+  font-weight:700;
+}
+
+.product-footer button{
+  padding:8px 11px;
+  border:0;
+  border-radius:9px;
+  background:linear-gradient(110deg,var(--purple),var(--purple2));
+  color:white;
+  font-size:9px;
+  font-weight:700;
+}
+
+.empty-state{
+  display:none;
+  padding:30px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  color:var(--muted);
+  text-align:center;
+  font-size:12px;
+}
+
+/* FOOTER */
+
+.footer{
+  margin:40px 22px 0;
+  padding:24px 0;
+  border-top:1px solid var(--line);
+  text-align:center;
+}
+
+.footer-brand{
+  font-size:16px;
+  font-weight:700;
+}
+
+.footer-brand span{color:var(--teal)}
+
+.footer p{
+  margin-top:8px;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.7;
+}
+
+.footer a{
+  display:inline-block;
+  margin-top:12px;
+  color:#b69aff;
+  font-size:10px;
+  font-weight:700;
+}
+
+/* MOBILE NAV */
+
+.bottom-nav{
+  position:fixed;
+  z-index:100;
+  right:0;
+  bottom:0;
+  left:0;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  height:70px;
+  padding-bottom:env(safe-area-inset-bottom);
+  border-top:1px solid var(--line);
+  background:rgba(13,13,25,.96);
+  backdrop-filter:blur(18px);
+}
+
+.bottom-nav a{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  color:#77778f;
+  font-size:9px;
+  font-weight:600;
+}
+
+.bottom-nav a i{font-size:17px}
+.bottom-nav a.active{color:var(--teal)}
+
+/* TOAST */
+
+.toast{
+  position:fixed;
+  z-index:300;
+  left:50%;
+  bottom:85px;
+  width:max-content;
+  max-width:calc(100% - 30px);
+  padding:12px 16px;
+  border:1px solid rgba(34,217,197,.2);
+  border-radius:12px;
+  background:#171729;
+  color:white;
+  font-size:11px;
+  text-align:center;
+  opacity:0;
+  visibility:hidden;
+  transform:translate(-50%,12px);
+  transition:.25s;
+}
+
+.toast.show{
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,0);
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{
+  0%,100%{transform:rotate(-12deg) translateY(0)}
+  50%{transform:rotate(-8deg) translateY(-10px)}
+}
+
+@media(max-width:800px){
+  .hero-art{right:2%;opacity:.7}
+  .hero-copy{max-width:65%}
+  .featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:550px){
+  .header{padding:11px 15px}
+  main{padding:16px}
+  .brand{font-size:17px}
+  .hero{
+    min-height:340px;
+    align-items:flex-end;
+    padding:22px;
+  }
+  .hero-copy{max-width:100%}
+  .hero h1{font-size:39px}
+  .hero p{max-width:280px;font-size:11px}
+  .hero-art{
+    width:135px;
+    height:135px;
+    right:8px;
+    top:20px;
+    transform:none;
+    opacity:.55;
+  }
+  .hero-controller{
+    width:85px;
+    height:85px;
+    border-radius:25px;
+  }
+  .hero-controller i{font-size:43px}
+  .hero-art-ring{inset:10px}
+  .hero:before{right:-170px;top:-140px}
+  .section{margin-top:28px}
+  .section-heading h2{font-size:17px}
+  .category-card{min-height:105px}
+  .game-art{height:125px}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .product-card{padding:12px}
+  .product-footer{align-items:flex-start;flex-direction:column}
+  .product-footer button{width:100%}
+  .home-btn{padding:9px 10px;font-size:10px}
+}
+
+@media(max-width:360px){
+  .hero h1{font-size:34px}
+  .hero{padding:18px}
+  .category-grid{gap:8px}
+  .game-art{height:105px}
+  .game-info{padding:10px}
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<header class="header">
+  <div class="header-inner">
+    <a href="game.html" class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-gamepad"></i></div>
+      Gentle<span>Games</span>
+    </a>
+
+    <div class="header-actions">
+      <a href="../home.html" class="home-btn">
+        <i class="fa-solid fa-house"></i> GentleLogs
+      </a>
+      <button class="header-btn" onclick="showToast('More account features are coming soon.')" aria-label="Account">
+        <i class="fa-regular fa-user"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="hero-tag">
+      <i class="fa-solid fa-circle"></i>
+      THE GAMING DESTINATION
+    </div>
+
+    <h1>
+      Level up your
+      <span>game.</span>
+    </h1>
+
+    <p>
+      Your gaming world starts here. Explore top-ups,
+      gift cards, subscriptions and more, all in one place.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#featured" class="primary-btn">
+        Explore games <i class="fa-solid fa-arrow-right"></i>
+      </a>
+      <a href="#products" class="secondary-btn">
+        Browse store
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-art" aria-hidden="true">
+    <div class="hero-art-ring"></div>
+    <div class="hero-controller">
+      <i class="fa-solid fa-gamepad"></i>
+    </div>
+  </div>
+</section>
+
+<div class="promo-strip">
+  <div class="promo-icon"><i class="fa-solid fa-bolt"></i></div>
+  <div class="promo-copy">
+    <strong>Your next gaming upgrade starts here</strong>
+    <p>Discover gaming products and digital experiences.</p>
+  </div>
+  <i class="fa-solid fa-arrow-right promo-arrow"></i>
+</div>
+
+<section class="section" id="categories">
+  <div class="section-heading">
+    <div>
+      <h2>Explore categories</h2>
+      <p>Find exactly what you're looking for.</p>
+    </div>
+  </div>
+
+  <div class="category-grid">
+    <a href="#products" class="category-card" style="--glow:#8055ff;--iconbg:#292044;--iconcolor:#b69aff">
+      <div class="category-icon"><i class="fa-solid fa-coins"></i></div>
+      <strong>Game Top-ups</strong>
+    </a>
+
+    <a href="#products" class="category-card" style="--glow:#21d9c5;--iconbg:#123b3b;--iconcolor:#42e5d2">
+      <div class="category-icon"><i class="fa-solid fa-gift"></i></div>
+      <strong>Gift Cards</strong>
+    </a>
+
+    <a href="#products" class="category-card" style="--glow:#bd69ff;--iconbg:#382044;--iconcolor:#d59aff">
+      <div class="category-icon"><i class="fa-solid fa-crown"></i></div>
+      <strong>Subscriptions</strong>
+    </a>
+
+    <a href="#products" class="category-card" style="--glow:#4e8fff;--iconbg:#192c4a;--iconcolor:#7fb5ff">
+      <div class="category-icon"><i class="fa-solid fa-headset"></i></div>
+      <strong>Gaming Gear</strong>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="featured">
+  <div class="section-heading">
+    <div>
+      <h2>Popular games</h2>
+      <p>Explore some of the biggest gaming titles.</p>
+    </div>
+    <a href="#products" class="view-all">View store <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+
+  <div class="featured-grid">
+
+    <article class="game-card">
+      <div class="game-art" style="--artbg:linear-gradient(140deg,#28204c,#111a30);--artcolor:#b69aff">
+        <span class="game-label">POPULAR</span>
+        <i class="fa-solid fa-crosshairs"></i>
+      </div>
+      <div class="game-info">
+        <h3>Call of Duty Mobile</h3>
+        <p>Mobile gaming</p>
+        <div class="game-bottom">
+          <span>Explore products</span>
+          <button onclick="searchGame('Call of Duty')" aria-label="Explore Call of Duty">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <article class="game-card">
+      <div class="game-art" style="--artbg:linear-gradient(140deg,#174b4b,#172b39);--artcolor:#4ce4d2">
+        <span class="game-label">FEATURED</span>
+        <i class="fa-solid fa-fire-flame-curved"></i>
+      </div>
+      <div class="game-info">
+        <h3>Free Fire</h3>
+        <p>Mobile gaming</p>
+        <div class="game-bottom">
+          <span>Explore products</span>
+          <button onclick="searchGame('Free Fire')" aria-label="Explore Free Fire">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <article class="game-card">
+      <div class="game-art" style="--artbg:linear-gradient(140deg,#263c57,#151b35);--artcolor:#83b8ff">
+        <span class="game-label">POPULAR</span>
+        <i class="fa-solid fa-parachute-box"></i>
+      </div>
+      <div class="game-info">
+        <h3>PUBG Mobile</h3>
+        <p>Mobile gaming</p>
+        <div class="game-bottom">
+          <span>Explore products</span>
+          <button onclick="searchGame('PUBG')" aria-label="Explore PUBG">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <article class="game-card">
+      <div class="game-art" style="--artbg:linear-gradient(140deg,#49301e,#281b31);--artcolor:#ffc18b">
+        <span class="game-label">EXPLORE</span>
+        <i class="fa-solid fa-cubes"></i>
+      </div>
+      <div class="game-info">
+        <h3>Roblox</h3>
+        <p>Gaming platform</p>
+        <div class="game-bottom">
+          <span>Explore products</span>
+          <button onclick="searchGame('Roblox')" aria-label="Explore Roblox">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="section-heading">
+    <div>
+      <h2>Gaming store</h2>
+      <p>Browse available gaming products.</p>
+    </div>
+  </div>
+
+  <div class="product-tools">
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input id="searchInput" type="search" placeholder="Search games and products..." oninput="filterProducts()">
+    </div>
+    <button class="filter-btn" onclick="resetFilters()">
+      <i class="fa-solid fa-filter"></i>
+    </button>
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-chip active" data-filter="all" onclick="setFilter('all',this)">All</button>
+    <button class="filter-chip" data-filter="topup" onclick="setFilter('topup',this)">Top-ups</button>
+    <button class="filter-chip" data-filter="giftcard" onclick="setFilter('giftcard',this)">Gift Cards</button>
+    <button class="filter-chip" data-filter="subscription" onclick="setFilter('subscription',this)">Subscriptions</button>
+    <button class="filter-chip" data-filter="gear" onclick="setFilter('gear',this)">Gaming Gear</button>
+  </div>
+
+  <div class="product-grid" id="productGrid">
+
+    <article class="product-card" data-category="topup" data-search="call of duty mobile codm points cp">
+      <div class="product-top">
+        <div class="product-icon"><i class="fa-solid fa-crosshairs"></i></div>
+        <span class="product-tag">TOP-UP</span>
+      </div>
+      <h3>COD Mobile Points</h3>
+      <p>Game currency top-up options.</p>
+      <div class="product-footer">
+        <span>Price coming soon</span>
+        <button onclick="showToast('COD Mobile top-ups are not available yet.')">View</button>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="topup" data-search="free fire diamonds">
+      <div class="product-top">
+        <div class="product-icon"><i class="fa-solid fa-fire"></i></div>
+        <span class="product-tag">TOP-UP</span>
+      </div>
+      <h3>Free Fire Diamonds</h3>
+      <p>Explore available diamond packages.</p>
+      <div class="product-footer">
+        <span>Price coming soon</span>
+        <button onclick="showToast('Free Fire top-ups are not available yet.')">View</button>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="topup" data-search="pubg mobile uc">
+      <div class="product-top">
+        <div class="product-icon"><i class="fa-solid fa-parachute-box"></i></div>
+        <span class="product-tag">TOP-UP</span>
+      </div>
+      <h3>PUBG Mobile UC</h3>
+      <p>Explore UC package options.</p>
+      <div class="product-footer">
+        <span>Price coming soon</span>
+        <button onclick="showToast('PUBG top-ups are not available yet.')">View</button>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="giftcard" data-search="google play gift card">
+      <div class="product-top">
+        <div class="product-icon"><i class="fa-brands fa-google-play"></i></div>
+        <span class="product-tag">GIFT CARD</span>
+      </div>
+      <h3>Google Play Gift Card</h3>
+      <p>Digital gift card options.</p>
+      <div class="product-footer">
+        <span>Price coming soon</span>
+        <button onclick="showToast('Gift cards are not available yet.')">View</button>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="giftcard" data-search="apple app store gift card">
+      <div class="product-top">
+        <div class="product-icon"><i class="fa-brands fa-apple"></i></div>
+        <span class="product-tag">GIFT CARD</span>
+      </div>
+      <h3>Apple Gift Card</h3>
+      <p>Digital store credit options.</p>
+      <div class="product-footer">
+        <span>Price coming soon</span>
+        <button onclick="showToast('Gift cards are not available yet.')">View</button>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="subscription" data-search="playstation plus subscription">
+      <div class="product-top">
+        <div class="product-icon"><i class="fa-brands fa-playstation"></i></div>
+        <span class="product-tag">SUBSCRIPTION</span>
+      </div>
+      <h3>PlayStation Plus</h3>
+      <p>Gaming subscription options.</p>
+      <div class="product-footer">
+        <span>Price coming soon</span>
+        <button onclick="showToast('Subscriptions are not available yet.')">View</button>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="subscription" data-search="xbox game pass">
+      <div class="product-top">
+        <div class="product-icon"><i class="fa-brands fa-xbox"></i></div>
+        <span class="product-tag">SUBSCRIPTION</span>
+      </div>
+      <h3>Xbox Game Pass</h3>
+      <p>Gaming subscription options.</p>
+      <div class="product-footer">
+        <span>Price coming soon</span>
+        <button onclick="showToast('Subscriptions are not available yet.')">View</button>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="gear" data-search="gaming headset accessories">
+      <div class="product-top">
+        <div class="product-icon"><i class="fa-solid fa-headphones"></i></div>
+        <span class="product-tag">GEAR</span>
+      </div>
+      <h3>Gaming Accessories</h3>
+      <p>Explore gaming equipment.</p>
+      <div class="product-footer">
+        <span>Price coming soon</span>
+        <button onclick="showToast('Gaming accessories are not available yet.')">View</button>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="empty-state" id="emptyState">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <p>No matching products found.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-brand">Gentle<span>Games</span></div>
+  <p>A gaming destination by GentleLogs.<br>Explore digital gaming products in one place.</p>
+  <a href="../home.html"><i class="fa-solid fa-arrow-left"></i> Back to GentleLogs</a>
+</footer>
+
+</main>
+</div>
+
+<nav class="bottom-nav">
+  <a href="game.html" class="active">
+    <i class="fa-solid fa-house"></i>
+    <span>Home</span>
+  </a>
+  <a href="#categories">
+    <i class="fa-solid fa-layer-group"></i>
+    <span>Categories</span>
+  </a>
+  <a href="#featured">
+    <i class="fa-solid fa-gamepad"></i>
+    <span>Games</span>
+  </a>
+  <a href="#products">
+    <i class="fa-solid fa-store"></i>
+    <span>Store</span>
+  </a>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let activeFilter = "all";
+let toastTimer;
+
+function showToast(message){
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{
+    toast.classList.remove("show");
+  },2600);
+}
+
+function setFilter(category,button){
+  activeFilter = category;
+
+  document.querySelectorAll(".filter-chip").forEach(chip=>{
+    chip.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  filterProducts();
+}
+
+function filterProducts(){
+  const query = document.getElementById("searchInput").value
+    .trim().toLowerCase();
+
+  const cards = document.querySelectorAll(".product-card");
+  let visible = 0;
+
+  cards.forEach(card=>{
+    const category = card.dataset.category;
+    const search = card.dataset.search.toLowerCase();
+
+    const matchesCategory =
+      activeFilter === "all" || category === activeFilter;
+
+    const matchesSearch =
+      !query || search.includes(query);
+
+    const show = matchesCategory && matchesSearch;
+
+    card.style.display = show ? "" : "none";
+    if(show) visible++;
+  });
+
+  document.getElementById("emptyState").style.display =
+    visible ? "none" : "block";
+}
+
+function resetFilters(){
+  document.getElementById("searchInput").value = "";
+  activeFilter = "all";
+
+  document.querySelectorAll(".filter-chip").forEach(chip=>{
+    chip.classList.toggle("active",chip.dataset.filter === "all");
+  });
+
+  filterProducts();
+}
+
+function searchGame(name){
+  document.getElementById("searchInput").value = name;
+  activeFilter = "all";
+
+  document.querySelectorAll(".filter-chip").forEach(chip=>{
+    chip.classList.toggle("active",chip.dataset.filter === "all");
+  });
+
+  filterProducts();
+  document.getElementById("products").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+</script>
+
+</body>
+</html>
