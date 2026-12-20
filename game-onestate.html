@@ -31,7 +31,68 @@
 .onestate-banner{display:block;width:100%;height:auto;margin:20px 0 21px;border-radius:17px;border:1px solid rgba(232,117,53,.34);box-shadow:0 8px 22px rgba(110,62,35,.12);object-fit:cover}
 
 .service-card{border:1px solid var(--line);border-radius:13px;background:#fff;overflow:hidden;margin:9px 0;box-shadow:0 3px 12px rgba(65,42,25,.035)}.service-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:transparent;border:0;color:inherit;text-align:left;font:inherit;cursor:pointer}.service-toggle strong{font-size:12px}.service-toggle small{display:block;margin-top:4px;color:var(--muted);font-size:9px}.service-toggle b{color:var(--orange);font-size:19px}.service-detail{display:none;padding:0 14px 14px;border-top:1px solid var(--line)}.service-card.open .service-detail{display:block}.service-description{font-size:10px;line-height:1.6;color:var(--muted);margin:12px 0}.feature-copy{font-size:10px;line-height:1.6;color:#51443D;white-space:pre-line}.duration-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.duration-option{padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;text-align:left;cursor:pointer}.duration-option.selected{border-color:var(--orange);background:#fff6f0;box-shadow:0 0 0 1px rgba(232,117,53,.15)}.duration-option strong{display:block;font-size:11px}.duration-option small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.service-buy{width:100%;border:0;border-radius:10px;background:var(--orange);color:#fff;padding:12px;font:700 11px inherit;margin-top:11px;cursor:pointer}
+
+.service-card{border:1px solid var(--line);border-radius:13px;background:#fff;overflow:hidden;box-shadow:0 3px 12px rgba(65,42,25,.035)}
+.service-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:transparent;border:0;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.service-toggle strong{font-size:12px}.service-toggle small{display:block;margin-top:4px;color:var(--muted);font-size:9px}.service-toggle b{color:var(--orange);font-size:19px}
+.service-detail{display:none;padding:0 14px 14px;border-top:1px solid var(--line)}.service-card.open .service-detail{display:block}
+.service-description{font-size:10px;line-height:1.6;color:var(--muted);margin:12px 0;white-space:pre-line}.feature-copy{font-size:10px;line-height:1.6;color:#51443D;white-space:pre-line}
+.duration-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.duration-option{flex:1 1 120px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#51443D;font:inherit;text-align:left;cursor:pointer}.duration-option.selected{border-color:var(--orange);background:#fff6f0;box-shadow:0 0 0 1px rgba(232,117,53,.15)}.duration-option strong{display:block;font-size:11px}.duration-option small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.service-buy{width:100%;border:0;border-radius:10px;background:linear-gradient(105deg,#C96532,#E87535);color:#fff;padding:12px;font:700 11px inherit;margin-top:11px;cursor:pointer}.service-buy:disabled{opacity:.5;cursor:not-allowed}
 </style></head><body><div class="wrap"><header class="topbar"><a class="brand" href="home.html">Gentle<span>Logs</span></a><a class="back" href="game-hacks.html"><b>‹</b> All games</a></header><main><img class="onestate-banner" src="onestate-banner.png" alt="OneState roleplay gaming banner"><div class="section-head" style="margin-top:25px"><h2>Services</h2><small>ONESTATE</small></div><section id="gameServices" aria-label="Game services"><div class="empty"><div class="empty-mark">G</div><h2>Loading services...</h2><p>Preparing the OneState catalogue.</p></div></section></main></div><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="firebase.js"></script><script>
-(()=>{const auth=window.firebaseAuth,db=window.firebaseDB;if(!auth||!db){location.replace('login.html');return;}let currentUser=null;const defaults=[];const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>'₦'+Number(n||0).toLocaleString('en-NG');function render(items){const host=document.getElementById('gameServices');const available=items.filter(x=>x.enabled!==false);if(!available.length){host.innerHTML='<div class="empty"><h2>No services available</h2><p>Please check back later.</p></div>';return;}host.innerHTML=available.map(p=>`<article class="service-card" data-service="${esc(p.id)}"><button class="service-toggle" type="button" aria-expanded="false"><span><strong>${esc(p.name)}</strong><small>Tap to view description, features and pricing</small></span><b>＋</b></button><div class="service-detail"><p class="service-description">${esc(p.description||'')}</p><div class="feature-copy">${esc(p.features||'')}</div><div class="duration-row"><button class="duration-option selected" data-duration="14" type="button"><strong>14 Days</strong><small>${money(p.price14)}</small></button><button class="duration-option" data-duration="30" type="button"><strong>30 Days</strong><small>${money(p.price30)}</small></button></div><button class="service-buy" type="button">Continue to checkout</button></div></article>`).join('');host.querySelectorAll('.service-toggle').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('.service-card');const opening=!card.classList.contains('open');host.querySelectorAll('.service-card').forEach(other=>{other.classList.remove('open');other.querySelector('.service-toggle').setAttribute('aria-expanded','false');other.querySelector('.service-toggle b').textContent='＋';});if(opening){card.classList.add('open');btn.setAttribute('aria-expanded','true');btn.querySelector('b').textContent='−';}}));host.querySelectorAll('.duration-option').forEach(btn=>btn.addEventListener('click',()=>{btn.closest('.duration-row').querySelectorAll('.duration-option').forEach(x=>x.classList.toggle('selected',x===btn));}));host.querySelectorAll('.service-buy').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('.service-card');const duration=card.querySelector('.duration-option.selected')?.dataset.duration||'14';location.href=`game-hack-checkout.html?game=onestate&service=${encodeURIComponent(card.dataset.service)}&duration=${duration}`;}));}
-auth.onAuthStateChanged(async user=>{if(!user){location.replace('login.html');return;}currentUser=user;try{const snap=await db.collection('storeSettings').doc('oneStateCatalog').get();const data=snap.exists?snap.data().items:[];render(Array.isArray(data)?data:[]);}catch(e){render([]);}});
-})();</script></body></html>
+(()=>{
+ const GAME_KEY='onestate',GAME_LABEL='OneState';
+ const auth=window.firebaseAuth,db=window.firebaseDB;
+ const host=document.getElementById('gameServices');
+ if(!auth||!db){host.innerHTML='<div class="empty"><h2>Unable to connect</h2><p>Please refresh the page and try again.</p></div>';return;}
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money=n=>'₦'+Number(n||0).toLocaleString('en-NG');
+ function getDurations(item){
+  if(Array.isArray(item.durations)&&item.durations.length)return item.durations.map(d=>({label:String(d.label||((Number(d.days)||0)+' Days')),days:Number(d.days)||Number(String(d.label||'').match(/\d+/)?.[0])||0,price:Number(d.price)||0}));
+  if(GAME_KEY==='onestate')return [{label:'14 Days',days:14,price:Number(item.price14)||0},{label:'30 Days',days:30,price:Number(item.price30)||0}];
+  return [];
+ }
+ function render(items){
+  const available=items.filter(x=>x&&x.enabled!==false);
+  const withPrices=available.map(item=>({...item,validDurations:getDurations(item).filter(d=>d.days>0&&d.price>0)})).filter(item=>item.validDurations.length);
+  if(!withPrices.length){host.innerHTML='<div class="empty"><h2>No services available</h2><p>There are currently no published services for '+esc(GAME_LABEL)+'. Please check back later.</p></div>';return;}
+  host.innerHTML=withPrices.map(item=>`<article class="service-card" data-service="${esc(item.id)}"><button class="service-toggle" type="button" aria-expanded="false"><span><strong>${esc(item.name)}</strong><small>Tap to view details and pricing</small></span><b>＋</b></button><div class="service-detail"><p class="service-description">${esc(item.description||'')}</p><div class="feature-copy">${esc(item.features||'')}</div><div class="duration-row">${item.validDurations.map((d,i)=>`<button class="duration-option ${i===0?'selected':''}" type="button" data-days="${d.days}" data-label="${esc(d.label)}"><strong>${esc(d.label)}</strong><small>${money(d.price)}</small></button>`).join('')}</div><button class="service-buy" type="button">Continue to checkout</button></div></article>`).join('');
+  host.querySelectorAll('.service-toggle').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('.service-card'),opening=!card.classList.contains('open');host.querySelectorAll('.service-card').forEach(other=>{other.classList.remove('open');const t=other.querySelector('.service-toggle');t.setAttribute('aria-expanded','false');t.querySelector('b').textContent='＋';});if(opening){card.classList.add('open');btn.setAttribute('aria-expanded','true');btn.querySelector('b').textContent='−';}}));
+  host.querySelectorAll('.duration-option').forEach(btn=>btn.addEventListener('click',()=>{btn.closest('.duration-row').querySelectorAll('.duration-option').forEach(x=>x.classList.toggle('selected',x===btn));}));
+  host.querySelectorAll('.service-buy').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('.service-card'),selected=card.querySelector('.duration-option.selected');if(!selected)return;location.href='game-hack-checkout.html?game='+GAME_KEY+'&service='+encodeURIComponent(card.dataset.service)+'&duration='+encodeURIComponent(selected.dataset.days);}));
+ }
+ let stopMaster=null,stopLegacy=null;
+ auth.onAuthStateChanged(user=>{
+  if(!user){location.replace('login.html');return;}
+  host.innerHTML='<div class="loading">Loading services…</div>';
+  if(stopMaster){stopMaster();stopMaster=null;}
+  if(stopLegacy){stopLegacy();stopLegacy=null;}
+  const masterRef=db.collection('storeSettings').doc('gameHacksCatalog');
+  stopMaster=masterRef.onSnapshot(snap=>{
+   const games=snap.exists&&snap.data().games||{};
+   const masterItems=games[GAME_LABEL];
+   if(Array.isArray(masterItems)&&masterItems.length){render(masterItems);return;}
+   if(GAME_KEY==='onestate'&&!stopLegacy){
+    stopLegacy=db.collection('storeSettings').doc('oneStateCatalog').onSnapshot(legacySnap=>{
+     const legacyItems=legacySnap.exists&&Array.isArray(legacySnap.data().items)?legacySnap.data().items:[];
+     render(legacyItems);
+    },error=>{
+     console.error('OneState legacy catalogue listener failed:',error);
+     host.innerHTML='<div class="empty"><h2>Services could not load</h2><p>Check Firestore permissions and refresh.</p></div>';
+    });
+   }else if(GAME_KEY!=='onestate')render([]);
+  },error=>{
+   console.error(GAME_LABEL+' master catalogue listener failed:',error);
+   if(GAME_KEY==='onestate'){
+    db.collection('storeSettings').doc('oneStateCatalog').get().then(legacySnap=>{
+     const legacyItems=legacySnap.exists&&Array.isArray(legacySnap.data().items)?legacySnap.data().items:[];
+     render(legacyItems);
+    }).catch(fallbackError=>{
+     console.error('OneState fallback load failed:',fallbackError);
+     host.innerHTML='<div class="empty"><h2>Services could not load</h2><p>Check Firestore permissions and refresh.</p></div>';
+    });
+   }else host.innerHTML='<div class="empty"><h2>Services could not load</h2><p>Check Firestore permissions and refresh.</p></div>';
+  });
+ });
+})();
+</script></body></html>
