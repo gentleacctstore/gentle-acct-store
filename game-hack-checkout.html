@@ -8,7 +8,7 @@
 :root{--orange:#E87535;--orange2:#D9682D;--bg:#FFF9F5;--line:#F2D8C8;--ink:#29231F;--muted:#796B63}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 90% 8%,rgba(232,117,53,.13),transparent 36%),var(--bg);color:var(--ink);font-family:'Space Grotesk',sans-serif}.wrap{width:min(100% - 32px,470px);margin:auto}.top{height:62px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-size:20px;font-weight:700;letter-spacing:-.8px;color:var(--ink);text-decoration:none}.brand span{color:var(--orange)}.back{font-size:10px;color:var(--muted);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px}.back b{color:var(--orange);font-size:15px;margin-right:4px}.payment{margin-top:24px;padding:18px 17px 15px;border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:16px;background:linear-gradient(145deg,#fff,#fff8f2);box-shadow:0 8px 24px rgba(117,66,36,.07)}.heading{font-size:13px;font-weight:700;margin:0 0 13px}.amount{font-size:25px;font-weight:700;letter-spacing:-.8px;color:var(--orange2);margin:0 0 15px}.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #f5e8df;font-size:11px}.line span{color:var(--muted)}.line strong{text-align:right;font-size:12px;overflow-wrap:anywhere}.number{display:flex;align-items:center;gap:8px}.copy{border:1px solid #f0cdb8;background:#fff3ea;color:var(--orange2);border-radius:7px;padding:6px 8px;font:700 8px 'Space Grotesk';cursor:pointer}.paybtn{display:none;width:100%;margin-top:14px;padding:14px;border:0;border-radius:11px;background:linear-gradient(110deg,var(--orange),var(--orange2));color:#fff;font:700 12px 'Space Grotesk';box-shadow:0 7px 18px rgba(217,104,45,.22);cursor:pointer}.paybtn.show{display:block;animation:appear .25s ease both}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.error{margin-top:24px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:12px;color:#9b382c}
 </style></head>
-<body><main class="wrap"><header class="top"><a class="brand" href="home.html">Gentle<span>Logs</span></a><a class="back" href="game-onestate.html"><b>‹</b> OneState</a></header>
+<body><main class="wrap"><header class="top"><a class="brand" href="home.html">Gentle<span>Logs</span></a><a class="back" id="backToGame" href="game-onestate.html"><b>‹</b> OneState</a></header>
 <section class="payment"><h1 class="heading">Transfer to this account</h1><p class="amount" id="amount">Loading…</p><div class="line"><span>Bank</span><strong>OPay Digital Services Limited</strong></div><div class="line"><span>Account name</span><strong>ALMUSTAPHA ABDULAZEEZ</strong></div><div class="line"><span>Account number</span><div class="number"><strong>6155154087</strong><button class="copy" id="copy" type="button">COPY</button></div></div></section>
 <button class="paybtn" id="paidBtn" type="button">I've Made Payment ↗</button>
 </main>
@@ -16,31 +16,34 @@
 <script>
 (()=>{
 const WHATSAPP_NUMBER='2349131953030';
-const auth=window.firebaseAuth,db=window.firebaseDB;
-const params=new URLSearchParams(location.search);
-const game=params.get('game'),serviceId=params.get('service'),duration=params.get('duration')==='30'?30:14;
-const amountEl=document.getElementById('amount'),paidBtn=document.getElementById('paidBtn');
-let order=null;
+const GAME_NAMES={onestate:'OneState',codm:'CODM',fivecity:'FiveCity'};
+const GAME_PAGES={onestate:'game-onestate.html',codm:'game-codm.html',fivecity:'game-fivecity.html'};
+const auth=window.firebaseAuth,db=window.firebaseDB,params=new URLSearchParams(location.search);
+const game=String(params.get('game')||'').toLowerCase(),serviceId=params.get('service')||'',duration=Number(params.get('duration'));
+const amountEl=document.getElementById('amount'),paidBtn=document.getElementById('paidBtn');let order=null;
+const backLink=document.getElementById('backToGame');if(backLink&&GAME_NAMES[game]){backLink.href=GAME_PAGES[game];backLink.innerHTML='<b>‹</b> '+GAME_NAMES[game];}
 const money=n=>'₦'+Number(n||0).toLocaleString('en-NG');
-function fail(message){document.querySelector('.payment').innerHTML='<p class="error">'+String(message).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</p>';}
-if(game!=='onestate'||!serviceId){fail('Please return to OneState and select a service.');}
-else if(!auth||!db){fail('Checkout could not connect. Please try again.');}
-else auth.onAuthStateChanged(async user=>{
- if(!user){location.replace('login.html');return;}
- try{
-  const snap=await db.collection('storeSettings').doc('oneStateCatalog').get();
-  if(!snap.exists)throw new Error('Service unavailable.');
-  const items=snap.data().items||[];
-  const item=items.find(x=>x.id===serviceId&&x.enabled!==false);
-  if(!item)throw new Error('This service is unavailable.');
-  const price=Number(duration===30?item.price30:item.price14);
-  if(!Number.isFinite(price)||price<=0)throw new Error('Price is not available for this duration.');
-  order={user,service:item,duration,price};amountEl.textContent=money(price);
-  // Keep the 49-second delay completely invisible.
-  window.setTimeout(()=>paidBtn.classList.add('show'),49000);
- }catch(e){fail(e.message||'Unable to load checkout.');}
-});
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fail(message){document.querySelector('.payment').innerHTML='<p class="error">'+esc(message)+'</p>';}
+function durationRows(item){if(Array.isArray(item.durations)&&item.durations.length)return item.durations.map(d=>({label:String(d.label||((Number(d.days)||0)+' Days')),days:Number(d.days)||Number(String(d.label||'').match(/\d+/)?.[0])||0,price:Number(d.price)||0}));if(game==='onestate')return [{label:'14 Days',days:14,price:Number(item.price14)||0},{label:'30 Days',days:30,price:Number(item.price30)||0}];return [];}
+async function loadOrder(){
+ if(!GAME_NAMES[game]||!serviceId||!Number.isInteger(duration)||duration<1)throw new Error('Please return to the game page and select a service and duration.');
+ if(!auth||!db)throw new Error('Checkout could not connect. Please try again.');
+ const user=auth.currentUser;if(!user)throw new Error('Please sign in to continue.');
+ let items=[];
+ if(game==='onestate'){const master=await db.collection('storeSettings').doc('gameHacksCatalog').get();const games=master.exists&&master.data().games||{};const current=games.OneState;if(Array.isArray(current)&&current.length){items=current;}else{const legacy=await db.collection('storeSettings').doc('oneStateCatalog').get();items=legacy.exists&&legacy.data().items||[];}}
+ else{const snap=await db.collection('storeSettings').doc('gameHacksCatalog').get();const games=snap.exists&&snap.data().games||{};items=games[game==='codm'?'CODM':'FiveCity']||[];}
+ const item=items.find(x=>x&&String(x.id)===serviceId&&x.enabled!==false);if(!item)throw new Error('This service is unavailable.');
+ const selected=durationRows(item).find(x=>x.days===duration&&x.price>0);if(!selected)throw new Error('Price is not available for this duration.');
+ order={user,gameName:GAME_NAMES[game],service:item,duration:selected.days,durationLabel:selected.label,price:selected.price};
+ amountEl.textContent=money(selected.price);
+ // The 49-second delay is intentionally silent. No timer/countdown is displayed.
+ window.setTimeout(()=>paidBtn.classList.add('show'),49000);
+}
+if(!GAME_NAMES[game])fail('Please return to the game page and select a service.');
+else if(!auth||!db)fail('Checkout could not connect. Please try again.');
+else auth.onAuthStateChanged(user=>{if(!user){location.replace('login.html');return;}loadOrder().catch(e=>{console.error('Game checkout:',e);fail(e.message||'Unable to load checkout.');});});
 document.getElementById('copy').addEventListener('click',async()=>{const b=document.getElementById('copy');try{await navigator.clipboard.writeText('6155154087');b.textContent='COPIED';}catch(e){b.textContent='6155154087';}window.setTimeout(()=>b.textContent='COPY',1500);});
-paidBtn.addEventListener('click',()=>{if(!order)return;const ref='GL-'+Date.now().toString(36).toUpperCase();const message=[`Hello GentleLogs, I have made payment for my OneState order.`,`Order reference: ${ref}`,`Service: ${order.service.name}`,`Duration: ${order.duration} Days`,`Amount: ${money(order.price)}`,`I am sending my payment screenshot for confirmation.`].join('\n');location.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message);});
+paidBtn.addEventListener('click',()=>{if(!order||paidBtn.dataset.sent==='true')return;paidBtn.dataset.sent='true';const ref='GL-'+Date.now().toString(36).toUpperCase();const message=[`Hello GentleLogs, I have made payment for my ${order.gameName} order.`,`Order reference: ${ref}`,`Game: ${order.gameName}`,`Service: ${order.service.name}`,`Duration: ${order.durationLabel}`,`Amount: ${money(order.price)}`,`I am sending my payment screenshot for confirmation.`].join('\n');location.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message);});
 })();
 </script></body></html>
