@@ -346,12 +346,13 @@ async function recordPayment(){
     fundingReference=reference;
     scheduleCheckingFallback();
     const receiptMessage=[
-      "Hello GentleLogs, I have made a bank transfer and need help with confirmation.",
-      "Payment reference: "+reference,
-      "Amount: "+formatNaira(amount),
-      "Account name: ALMUSTAPHA ABDULAZEEZ",
-      "Bank: OPay",
-      "I will attach my transfer receipt here."
+      "Hello GentleLogs, please help me confirm my payment.",
+
+"Reference: " + reference,
+
+"Amount: " + formatNaira(amount),
+  
+  "I have attached my payment receipt. Thank you."
     ].join("\n");
     $("whatsappButton").href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(receiptMessage);
     $("checkingWhatsappButton").href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(receiptMessage);
